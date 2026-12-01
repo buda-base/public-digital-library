@@ -137,7 +137,7 @@ import { Helmet } from "react-helmet"
 // error when using after build: "Uncaught ReferenceError: s is not defined"
 // => fixed by upgrading react-scripts
 import Cite from 'citation-js'
-import { HOME_PATH } from "../lib/appPath"
+import { HOME_PATH, LANDING_PATH } from "../lib/appPath"
 import { rootCrumbs, rootCrumbsData } from "../lib/breadcrumbs"
 let citationConfig ;
 
@@ -11388,6 +11388,25 @@ perma_menu(pdfLink,monoVol,fairUse,other,accessET, onlyDownload)
                "position": breadcrumbs.length,
                "name": "("+I18n.t("types.work")+") " + bcLabel?.value,
                "item": "https://library.bdrc.io/show/"+iof
+            })
+         }
+
+         // Home > Collections > (collection), in place of Home > BUDA > (collection)
+         // (Élie): the guide to the largest collections, a page of the landing site
+         // (not this app's router), hence a plain <a>. Only where there is a landing
+         // site to hold that page (LANDING_PATH, see lib/breadcrumbs).
+         if(_T === "Product" && LANDING_PATH) {
+            const buda = breadcrumbs.findIndex(b => b?.key === "topbar.buda")
+            if(buda >= 0) {
+               breadcrumbs.splice(buda, 1)
+               breadcrumbsData.itemListElement.splice(buda, 1)
+            }
+            breadcrumbs.push(<a key="collections" href={LANDING_PATH.replace(/\/$/, "") + "/getting-started/collections"}>{I18n.t("types.product_plural")}</a>)
+            breadcrumbsData.itemListElement.push({
+               "@type": "ListItem",
+               "position": breadcrumbs.length,
+               "name": I18n.t("types.product_plural"),
+               "item": "https://library.bdrc.io/getting-started/collections"
             })
          }
 
