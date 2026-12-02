@@ -317,11 +317,12 @@ const formatAutosuggestReponse = (hits, source = "autosuggest") => {
 };
 
 const getAutocompleteElasticRequest = async (queryStr) => {
+  const token = localStorage.getItem("id_token");
   const response = await fetch(
     `${process.env.REACT_APP_ELASTICSEARCH_HOST}/_search`,
     {
       headers: {
-        Authorization: `Basic ${process.env.REACT_APP_ELASTICSEARCH_BASIC_AUTH}`,
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
