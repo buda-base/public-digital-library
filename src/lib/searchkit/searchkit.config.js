@@ -16,11 +16,13 @@ import { appPathname, isHomePath, PUBLIC_PREFIX } from "../appPath";
 
 const CONNECTION = {
   host: process.env.REACT_APP_ELASTICSEARCH_HOST,
-  headers: {
-    // optional headers sent to Elasticsearch or elasticsearch proxy
-    Authorization: `Basic ${process.env.REACT_APP_ELASTICSEARCH_BASIC_AUTH}`,
-  },
+  headers: {},
 };
+
+const getAuthorizationHeaders = () => {
+  const token = localStorage.getItem("id_token")
+  return token ? { Authorization: `Bearer ${token}` } : {}
+}
 
 class MyTransporter extends ESTransporter {
   async performNetworkRequest(requests) {    
@@ -41,8 +43,7 @@ class MyTransporter extends ESTransporter {
     // you can use any http client here
     return fetch(host, {
       headers: {
-        // Add custom headers here        
-        Authorization: `Basic ${process.env.REACT_APP_ELASTICSEARCH_BASIC_AUTH}`,
+        ...getAuthorizationHeaders(),
         "Content-Type": "application/json"
       },
       body,
