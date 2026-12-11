@@ -14456,3 +14456,30 @@ img.img-retrying {
   background-repeat: no-repeat !important;
   min-height: 40px;
 }
+
+/* config.msg shown at the top of the page (TopBanner in App.js), after the OCR app's
+   donation strip: in the flow, above the red strip, scrolls away with the page */
+.topBanner { position:relative; z-index:1; background:linear-gradient(90deg, #fdf4e1 0%, #f9e3b4 55%, #f3c770 100%); color:#3a2a1a; border-bottom:3px solid #e9b858; box-sizing:border-box; width:100%; padding:14px 56px; }
+.topBanner .tb-inner { display:flex; align-items:center; justify-content:center; gap:28px; max-width:1160px; margin:0 auto; }
+.topBanner .tb-stat { display:flex; align-items:center; gap:14px; flex-shrink:0; }
+.topBanner .tb-icon { width:56px; height:56px; border-radius:50%; background:#8a1c2b; color:#f7d27e; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.topBanner .tb-icon svg { width:30px; height:30px; }
+.topBanner .tb-figure { display:flex; flex-direction:column; }
+.topBanner .tb-num { font-family:var(--living-serif), Georgia, serif; font-size:38px; line-height:1; font-weight:600; color:#8a1c2b; white-space:nowrap; }
+.topBanner .tb-label { font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#5a4630; margin-top:4px; white-space:nowrap; }
+.topBanner .tb-text { margin:0; font-size:15px; line-height:1.5; max-width:620px; }
+.topBanner .tb-text b { font-weight:700; color:#2a1d10; }
+.topBanner .tb-text a { color:inherit; text-decoration:underline; }
+.topBanner .tb-cta { flex-shrink:0; background:#8a1c2b; color:white !important; font-weight:700; font-size:15px; padding:13px 30px; border-radius:26px; text-decoration:none !important; box-shadow:0 2px 6px rgba(80,20,20,0.25); white-space:nowrap; }
+.topBanner .tb-cta:hover, .topBanner .tb-cta:focus-visible { background:#a8263a; }
+.topBanner .close { position:absolute; right:14px; top:12px; background:none; border:none; color:#2a1d10; cursor:pointer; padding:6px; display:flex; border-radius:50%; }
+.topBanner .close:hover, .topBanner .close:focus-visible { background:rgba(0,0,0,0.08); }
+.topBanner .close svg { width:20px; height:20px; }
+@media(max-width:900px) { .topBanner .tb-stat { display:none; } }
+@media(max-width:600px) {
+   .topBanner { padding:12px 44px 12px 16px; }
+   .topBanner .tb-inner { flex-direction:column; align-items:flex-start; gap:10px; }
+   .topBanner .tb-text { font-size:14px; }
+   .topBanner .tb-cta { padding:9px 22px; font-size:14px; }
+   .topBanner .close { right:6px; top:8px; }
+}

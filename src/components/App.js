@@ -526,6 +526,67 @@ const MsgPopup = ({ onClose, children }) => {
    </div>
 }
 
+// [text](url) in a config message, as links
+const msgLinks = (that, str) => {
+   let link, content = []
+   while(link = str.match(/([^!]|^|\n)(\[([^\]]+?)\]\(([^)]+?)\))/m)) {
+      let arr = str.split(link[2])
+      let href = livingTheme(link[4])
+      if(href !== link[4] && !/[?&]lang=/.test(href)) {
+         const lg = that.props.locale || "en"
+         href = href.replace(/([?&]living=true)/, "$1&lang=" + (lg.startsWith("bo") ? "bo" : lg.startsWith("zh") ? "zh-hans" : lg))
+      }
+      content = content.concat([ arr[0], <a href={href} target="_blank" rel="noopener noreferrer"><span className="visually-hidden">Go to {link[3]}</span>{link[3]}</a> ])
+      str = arr.slice(1).join(" ")
+   }
+   if(str) content.push(str)
+   return content
+}
+
+/*
+ * A config.msg whose display has "topbar" (the seasonal ask, styled after the Tibetan
+ * OCR app's) is a strip at the very top of the page, above the red strip, on every page
+ * but the etext reader and the image viewer, which have their own chrome. It sits in the
+ * page's flow, not in the sticky bars, so it is only seen at the top of the page and
+ * scrolls away with it. Closing it keeps it away for showEveryNDay days (default 30),
+ * per message id.
+ * Each entry of text: value (**lead** then the rest), lang, and optionally stat and
+ * statLabel (the figure on the left), cta (the button's label); m.link is its target.
+ */
+const GiftIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+   <path d="M12 10.5c-1.6-1.5-4-2.9-4-4.9A2.1 2.1 0 0 1 12 4.6a2.1 2.1 0 0 1 4 1c0 2-2.4 3.4-4 4.9z"/>
+   <path d="M2.5 13.5h3v7h-3z"/>
+   <path d="M5.5 19.5l2 .9c1.2.5 2.4.6 3.6.3l7.6-2.3c.9-.3 1.3-1.2.9-2a1.5 1.5 0 0 0-1.8-.7l-4.3 1.3"/>
+   <path d="M5.5 14.5l2.6-1.3a3 3 0 0 1 2.4-.1l3.4 1.3c.7.3 1 1 .7 1.7-.2.6-.9.9-1.5.7l-2.6-.8"/>
+</svg>
+
+const TopBanner = ({ that, m }) => {
+   const key = "msg-banner-closed" + (m.id ? "-" + m.id : "")
+   const showEveryNDay = m.showEveryNDay != undefined ? m.showEveryNDay : 30
+   const [closed, setClosed] = React.useState(() => {
+      const last = Number(storageGet(key)) || 0
+      return !!last && (showEveryNDay == -1 || Date.now() - last < showEveryNDay * 24 * 3600 * 1000)
+   })
+   const found = getLangLabel(that, tmp+"bannerMessage", m.text)
+   if(closed || !found?.value) return null
+   const lab = m.text.find(t => t.value === found.value) || found
+   if(isProxied(that) && (m.link || lab.value).includes("/donation/")) return null
+   const lead = lab.value.match(/^\*\*(.+?)\*\*\s*/)
+   const rest = lead ? lab.value.slice(lead[0].length) : lab.value
+   const lang = lab.lang || lab["@language"]
+   return <div class="topBanner" role="region" aria-label={lead ? lead[1] : "announcement"} lang={lang}>
+      <div class="tb-inner">
+         { lab.stat && <div class="tb-stat">
+            <span class="tb-icon"><GiftIcon/></span>
+            <span class="tb-figure"><span class="tb-num">{lab.stat}</span>{ lab.statLabel && <span class="tb-label">{lab.statLabel}</span> }</span>
+         </div> }
+         <p class="tb-text">{ lead && <><b>{lead[1]}</b> </> }{msgLinks(that, rest)}</p>
+         { m.link && <a class="tb-cta" href={livingTheme(m.link)} target="_blank" rel="noopener noreferrer">{lab.cta || "Donate"}</a> }
+      </div>
+      <button type="button" class="close" aria-label={I18n.t("viewer.close")} onClick={() => { storageSet(key, String(Date.now())); setClosed(true) }}><Close aria-hidden="true"/></button>
+   </div>
+}
+
 export const renderBanner = (that, infoPanel, isResourcePage) => {
 
    const collapse = {}
@@ -543,19 +604,8 @@ export const renderBanner = (that, infoPanel, isResourcePage) => {
       if(lab) {      
 
          // handle links
-         let link,img ;
-         let content = [], str = lab.value
-         while(link = str.match(/([^!]|^|\n)(\[([^\]]+?)\]\(([^)]+?)\))/m)) {
-            let arr = str.split(link[2])
-            let href = livingTheme(link[4])
-            if(href !== link[4] && !/[?&]lang=/.test(href)) {
-               const lg = that.props.locale || "en"
-               href = href.replace(/([?&]living=true)/, "$1&lang=" + (lg.startsWith("bo") ? "bo" : lg.startsWith("zh") ? "zh-hans" : lg))
-            }
-            content = content.concat([ arr[0], <a href={href} target="_blank" rel="noopener noreferrer"><span className="visually-hidden">Go to {link[3]}</span>{link[3]}</a> ])
-            str = arr.slice(1).join(" ")
-         }
-         if(str) content.push(str)
+         let img
+         let content = msgLinks(that, lab.value)
 
          // handle images
          let sav = content
@@ -1664,6 +1714,7 @@ export function top_right_menu(that,etextTitle,backUrl,etextres,isMirador,locati
       return ([
       !that.props.portraitPopupClosed? portrait:null,
       // <div class={"mobile-button top"+(!that.state.collapse.navMenu?" off":" on")} onClick={() => that.setState({collapse:{...that.state.collapse,navMenu:!that.state.collapse.navMenu}})}><img alt="burger icon" src="/icons/burger.svg" /></div>,
+      !etextres && !isMirador && !that.props.simple && !that.props.preview && that.props.config?.msg?.filter(m => m.display?.includes("topbar")).map((m,i) => <TopBanner key={m.id||i} that={that} m={m}/>),
       overNav,
       <StickyElement className={"nav"+(onZhMirror?" zhMirror":"")+ (that.state.collapse.navMenu?" on":"")+(onKhmerServer||onKhmerUrl?" khmerServer":"")
                +(msgPopupOn?" msgPopupOn":"")+(that.state.collapse.burgerOn?" on":"")
