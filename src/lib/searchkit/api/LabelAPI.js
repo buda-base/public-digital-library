@@ -1,5 +1,9 @@
 
 
+const getAuthorizationHeaders = () => {
+  const token = localStorage.getItem("id_token")
+  return token ? { Authorization: `Bearer ${token}` } : {}
+}
 
 const fetchLabels = (ids, attribute, lang = "bo-x-ewts") => {  
 
@@ -17,6 +21,7 @@ const fetchLabels = (ids, attribute, lang = "bo-x-ewts") => {
         fetch(`${process.env.REACT_APP_LABEL_API}`, {
           method: "POST",
           headers: {
+            ...getAuthorizationHeaders(),
             "Content-Type": "application/json",
             },
             body: JSON.stringify(ids),
