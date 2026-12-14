@@ -14475,6 +14475,14 @@ img.img-retrying {
 .topBanner .close { position:absolute; right:14px; top:12px; background:none; border:none; color:#2a1d10; cursor:pointer; padding:6px; display:flex; border-radius:50%; }
 .topBanner .close:hover, .topBanner .close:focus-visible { background:rgba(0,0,0,0.08); }
 .topBanner .close svg { width:20px; height:20px; }
+.topBanner .tb-cta { border:none; cursor:pointer; font-family:inherit; }
+/* m.variant "notice": a plain strip, for service messages (heavy traffic...) */
+.topBanner.notice { background:#fbeaea; border-bottom:2px solid #d73449; padding:10px 56px; }
+.topBanner.notice .tb-inner { gap:20px; }
+.topBanner.notice .tb-text { font-size:14px; max-width:760px; }
+.topBanner.notice .tb-text b { color:#8a1c2b; }
+.topBanner.notice .tb-cta { padding:8px 22px; font-size:14px; box-shadow:none; }
+.topBanner.notice .close { top:50%; transform:translateY(-50%); }
 @media(max-width:900px) { .topBanner .tb-stat { display:none; } }
 @media(max-width:600px) {
    .topBanner { padding:12px 44px 12px 16px; }
@@ -14482,4 +14490,5 @@ img.img-retrying {
    .topBanner .tb-text { font-size:14px; }
    .topBanner .tb-cta { padding:9px 22px; font-size:14px; }
    .topBanner .close { right:6px; top:8px; }
+   .topBanner.notice .close { top:8px; transform:none; }
 }
