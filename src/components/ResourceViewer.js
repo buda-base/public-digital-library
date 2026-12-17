@@ -565,7 +565,6 @@ const topProperties = {
       bdo+"workIsAbout",
       bdo+"workGenre",
       bdo+"catalogInfo",
-      bdo+"workHasParallelsIn",
    ],
    "Images": [ 
       bdo+"hasTitle", 
@@ -604,6 +603,7 @@ const topProperties = {
               
 let midProperties = {
    "Instance": [ 
+      bdo+"workHasParallelsIn",
       _tmp+"workHasInstance",
       bdo+"workHasInstance",
       //bdo+"instanceOf",
