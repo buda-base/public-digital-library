@@ -188,6 +188,11 @@ const SearchkitConfig = new Searchkit({
         field: "firstScanSyncDate",
         type: "date",
       },
+      {
+        attribute: "instanceOf",
+        field: "instanceOf",
+        type: "string",
+      },
     ],
     sorting: {
       default: {
