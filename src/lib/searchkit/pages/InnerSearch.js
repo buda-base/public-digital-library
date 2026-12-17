@@ -138,7 +138,7 @@ export class InnerSearchPage extends Component<State, Props>
     if(RID) RID = RID.split(":")[1]
     if(RID && T) {
       
-      pageFilters = "associated_res:"+RID 
+      pageFilters = (isOtherVersions ? "instanceOf:" : "associated_res:")+RID 
       placeholder = I18n.t("resource.searchT",{ type: I18n.t("types."+T.toLowerCase()).toLowerCase() } )
       leftTitle = I18n.t("resource.findT"+(T === "Place" ?  "P" : ""),{type:I18n.t("types."+T.toLowerCase())})
   
