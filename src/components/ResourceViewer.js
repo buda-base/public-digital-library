@@ -3896,8 +3896,8 @@ class ResourceViewer extends Component<Props,State>
                                     // TODO: handle more access cases (fair use etc., see figma)
                            }                        
                            { scanInfo && //(!this.props.IIIFerrors||!this.props.IIIFerrors[prefix+":"+pretty]|| this.props.IIIFerrors[prefix+":"+pretty].error?.code != 403) && 
-                              <div>{scanInfo.map(s => <TextToggle text={getLangLabel(this,bdo+"scanInfo",[s])?.value}/>)}</div>}
-                           { inCollec?.length && <div>{I18n.t("resource.inCollection",{count:inCollec.length})} {inCollec.map((c,i) => ([i > 0 ? " | ":null,this.uriformat("", { type:"uri", value:c.value })]))}</div>}
+                              <div className="scan-info">{scanInfo.map(s => <TextToggle text={getLangLabel(this,bdo+"scanInfo",[s])?.value}/>)}</div>}
+                           { inCollec?.length && <div className="in-collection"><span className="in-collection-label">{I18n.t("resource.inCollection",{count:inCollec.length})}{I18n.t("punc.colon")}</span> {inCollec.map((c,i) => ([i > 0 ? " | ":null,this.uriformat("", { type:"uri", value:c.value })]))}</div>}
                            {/* <Link {...this.props.preview?{ target:"_blank" }:{}} className={"urilink "+ prefix} to={"/"+show+"/"+prefix+":"+pretty}>{I18n.t("resource.openR")}</Link> */}
                         </div>]
             } else if(thumbV && thumbV.length) {
@@ -11313,7 +11313,7 @@ perma_menu(pdfLink,monoVol,fairUse,other,accessET, onlyDownload)
                               }
                            }}>{I18n.t("resource.openViewer")}</Link>
                            { this.renderEtextDLlink(etextAccessError, true) }
-                           { inCollec?.length && <div>{I18n.t("resource.inCollection",{count:inCollec.length})} {inCollec.map((c,i) => ([i > 0 ? " | ":null,this.uriformat("", { type:"uri", value:c.value })]))}</div>}
+                           { inCollec?.length && <div className="in-collection"><span className="in-collection-label">{I18n.t("resource.inCollection",{count:inCollec.length})}{I18n.t("punc.colon")}</span> {inCollec.map((c,i) => ([i > 0 ? " | ":null,this.uriformat("", { type:"uri", value:c.value })]))}</div>}
                         </div> 
                      </>}
                      <div class="">

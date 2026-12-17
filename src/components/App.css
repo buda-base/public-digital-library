@@ -5147,6 +5147,11 @@ div.mustLogin a:hover { border:none; text-decoration: underline;}
 
 .resource .data .images-thumb-links > div { width:100%; } 
 
+.resource .data .images-thumb-links > :is(.scan-info, .in-collection),
+.etext-top-links .in-collection { line-height:1.6; margin-top:8px; }
+
+.in-collection-label { font-weight:600; }
+
 
 .resource .data .images-thumb-links a + .a {
    color:#d73449;

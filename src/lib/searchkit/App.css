@@ -373,9 +373,11 @@ svg.help-workid { opacity:0.55; width:18px; vertical-align: -4px; margin-left:8p
   margin:0 0 20px 0;
 }
 
-.AppSK .main-content .refine-search-bar form {
+/* :not(#a) to win over .ais-SearchBox-form:not(#a), sized for the top bar */
+.AppSK .main-content .refine-search-bar form:not(#a) {
   margin:0;
   width:100%;
+  background:transparent;
 }
 
 .AppSK .main-content .refine-search-bar form h2 {
