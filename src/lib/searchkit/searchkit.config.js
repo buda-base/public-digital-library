@@ -193,6 +193,11 @@ const SearchkitConfig = new Searchkit({
         field: "instanceOf",
         type: "string",
       },
+      {
+        attribute: "merged",
+        field: "merged",
+        type: "string",
+      },
     ],
     sorting: {
       default: {

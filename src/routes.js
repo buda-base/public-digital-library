@@ -48,6 +48,7 @@ import analytics from './components/Analytics'
 // TODO: new search 
 import "./lib/searchkit/index.css";
 import "./lib/searchkit/App.css";
+import { versionsFilter } from "./lib/searchkit/constants/facets";
 import SearchPageContainer from "./containers/SearchPageContainer";
 
 const loggergen = new logdown('gen', { markdown: false });
@@ -339,14 +340,14 @@ function SimpleResourceViewerCompo() {
 }
 
 
-function BaseOSCompo({ filterField = "associated_res" }) {
+function BaseOSCompo({ makeFilter = (RID) => "associated_res:"+RID }) {
    const location = useLocation();
    const navigate = useNavigate();
    const { RID } = useParams()
  
    return <>      
       { RID 
-         ? <SearchPageContainer { ...{ navigate, location, auth } } isOsearch={true} pageFilters={filterField+":"+RID}/>         
+         ? <SearchPageContainer { ...{ navigate, location, auth } } isOsearch={true} pageFilters={makeFilter(RID)}/>         
          : <SearchPageContainer { ...{ navigate, location, auth } } isOsearch={true}/> }
    </>
 }
@@ -626,8 +627,8 @@ const makeMainRoutes = () => {
                      <Route path="/osearch/search" element={<BaseOSCompo /> } />
 
                      <Route path="/osearch/associated/:RID/search" element={<BaseOSCompo /> }/>                  
-                     <Route path="/osearch/versions/:RID/search" element={<BaseOSCompo filterField="instanceOf" /> }/>
-                     <Route path="/osearch/about/:RID/search" element={<BaseOSCompo filterField="workIsAbout" /> }/>
+                     <Route path="/osearch/versions/:RID/search" element={<BaseOSCompo makeFilter={versionsFilter} /> }/>
+                     <Route path="/osearch/about/:RID/search" element={<BaseOSCompo makeFilter={(RID) => "workIsAbout:"+RID} /> }/>
 
                      <Route path="/tradition/:TRAD/:TYPE/:ID/:ROOT/" element={<TradiCompo/>} />
                      <Route path="/tradition/:TRAD/:TYPE/:ID"  element={<TradiCompo/>} />                           

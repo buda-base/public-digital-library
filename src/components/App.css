@@ -6866,7 +6866,8 @@ h3 .expand svg { position:absolute; margin-top:-18px; }*/
 .resource .data .withLinkTo .expand.linkToVersions,
 .resource .data .withLinkTo .expand + .expand { bottom:-20px; z-index:1; }
 
-.resource [data-prop="tmp:workIsAboutThis"]:has(.InnerSearchPage.empty-true) { display:none !important; }
+/* needs to win over `.resource .data > div:not(...):not(#perma)` (display:flex !important) */
+.resource .data > div:is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]):has(.InnerSearchPage.empty-true):not(#perma):not(#a) { display:none !important; }
 
 .resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .other-versions-nav:not(#a) a,
 .resource .data :is(.withLinkTo,[data-prop="bdo:workHasInstance"]) .expand.linkToPlaces a,

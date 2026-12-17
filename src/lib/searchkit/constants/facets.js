@@ -89,4 +89,7 @@ const FACET_ATTRIBUTES = [
   }
 ];
 
-export { FACET_ATTRIBUTES };
+// instanceOf is only set on docs indexed since it was added in git-to-dbs, merged also works on older ones
+const versionsFilter = (RID) => "instanceOf:"+RID+" OR merged:"+RID
+
+export { FACET_ATTRIBUTES, versionsFilter };

@@ -28,7 +28,8 @@ function SearchResultsHeader(props) {
   // const confProps = useConfigure({ attribute: "associated_res" });
   // const { refine } = confProps
 
-  const config = (indexUiState?.configure?.filters??"").split(":")  
+  // the page filter comes last (see MyConfigure), and may be an OR of several fields on the same RID
+  const config = (indexUiState?.configure?.filters??"").split(" AND ").pop().split(" OR ")[0].split(":")  
   const headerKeys = { associated_res: "result.assocNoT", instanceOf: "result.versionsOf", workIsAbout: "result.aboutOf" }
   const routeKeys = { associated_res: "associated", instanceOf: "versions", workIsAbout: "about" }
   
