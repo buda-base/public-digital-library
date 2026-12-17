@@ -6538,8 +6538,8 @@ html[lang="bo"] .etext-nav-parent .etext-header.sticky > div  h2 .placeType {
    border-bottom:1px solid transparent;
 }
 
-.resource .data [data-prop="tmp:workHasInstance"] h3 button.propref.tmp-prop::after{ content:':';font-weight:600;} 
-.resource .data [data-prop="tmp:workHasInstance"] h3 button.propref.tmp-prop+.propref-colon{ display:none;}
+.resource .data :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) h3 button.propref.tmp-prop::after{ content:':';font-weight:600;} 
+.resource .data :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) h3 button.propref.tmp-prop+.propref-colon{ display:none;}
 
 .resource .data .sub button.propref,.resource .data .sub a.propref ,
 .resource .data .sub .propref { font-size:15px; font-weight: 600; letter-spacing: 0px;font-style:normal;text-decoration-color:#343434;border-bottom-color:transparent; }
@@ -6866,7 +6866,9 @@ h3 .expand svg { position:absolute; margin-top:-18px; }*/
 .resource .data .withLinkTo .expand.linkToVersions,
 .resource .data .withLinkTo .expand + .expand { bottom:-20px; z-index:1; }
 
-.resource [data-prop="tmp:workHasInstance"] .other-versions-nav:not(#a) a,
+.resource [data-prop="tmp:workIsAboutThis"]:has(.InnerSearchPage.empty-true) { display:none !important; }
+
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .other-versions-nav:not(#a) a,
 .resource .data :is(.withLinkTo,[data-prop="bdo:workHasInstance"]) .expand.linkToPlaces a,
 .resource .data :is(.withLinkTo,[data-prop="bdo:workHasInstance"]) .expand.linkToVersions a,
 .resource .data :is(.withLinkTo,[data-prop="bdo:workHasInstance"]) .expand + .expand a { color:white; background-color: #d73449; font-weight: 500; padding:10px 15px; border-radius: 5px; border:none; }

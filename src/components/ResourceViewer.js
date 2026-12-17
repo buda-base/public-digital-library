@@ -606,6 +606,7 @@ let midProperties = {
       bdo+"workHasParallelsIn",
       _tmp+"workHasInstance",
       bdo+"workHasInstance",
+      _tmp+"workIsAboutThis",
       //bdo+"instanceOf",
       //bdo+"catalogInfo",
       bdo+"hasTitle", 
@@ -623,6 +624,7 @@ let midProperties = {
    "Work": [ 
       _tmp+"workHasInstance",
       bdo+"workHasInstance",
+      _tmp+"workIsAboutThis",
    ]
 }
 
@@ -11456,6 +11458,16 @@ perma_menu(pdfLink,monoVol,fairUse,other,accessET, onlyDownload)
                </div>
             }
          }
+
+         let aboutThis
+         if(!this.props.simple && !this.props.loading && (_T === "Instance" && iof || _T === "Work" && !serial?.length && !isSerialWork)) {
+            aboutThis = <div data-prop="tmp:workIsAboutThis" class="">
+               <h3><span><span class="propref"><span>{I18n.t("resource.aboutThis")}</span></span><span className="propref-colon">{I18n.t("punc.colon")}</span></span> </h3>
+               <div class="group">
+                  <InnerSearchPageContainer isOtherVersions={true} isAbout={true} location={this.props.location} auth={this.props.auth} isOsearch={true} RID={iof ?? this.props.IRI} T={_T} />
+               </div>
+            </div>
+         }
          let get = qs.parse(this.props.location.search)          
          let theDataTop = this.renderData(false, topProps,iiifpres,title,otherLabels,"top-props","main-info",versionTitle?[this.renderGenericProp(versionTitle, _tmp+"versionTitle", this.format("h4",_tmp+"versionTitle","",false,"sub",[{...versionTitle, type:"literal"}]), undefined, get)]:[],[], { [_tmp+"outline"]: theOutline, [_tmp+"map"]: hasMap.length ? header : undefined, [_tmp+"findText"]: _T != "Instance" && (shouldShowOtherInstances || hasMap.length) ? findText : undefined})      
 
@@ -11463,7 +11475,7 @@ perma_menu(pdfLink,monoVol,fairUse,other,accessET, onlyDownload)
 
          if(hasMap.length) findText = undefined
 
-         let { html: theDataMid, nbChildren: midPropsLen }= this.renderData(true, midProps,iiifpres,title,otherLabels,"mid-props", undefined, otherResourcesData, [], {[_tmp+"workHasInstance"]: _T === "Instance"||shouldShowOtherInstances ? findText : undefined}) ?? {}
+         let { html: theDataMid, nbChildren: midPropsLen }= this.renderData(true, midProps,iiifpres,title,otherLabels,"mid-props", undefined, otherResourcesData, [], {[_tmp+"workHasInstance"]: _T === "Instance"||shouldShowOtherInstances ? findText : undefined, [_tmp+"workIsAboutThis"]: aboutThis}) ?? {}
          let theDataBot = this.renderData(false, kZprop.filter(k => !topProps.includes(k) && !midProps.includes(k) && !extProps.includes(k)).concat(listWithAS),iiifpres,title,otherLabels,"bot-props", undefined)      
 
          let theEtext

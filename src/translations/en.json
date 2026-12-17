@@ -435,6 +435,8 @@
       "dDate":"d. {{num}}",
       "fDate":"fl. {{num}}",
       "assocNoT": "Search Results Related To: <res>{{- name}}<\/res>",
+      "versionsOf": "Versions of: <res>{{- name}}<\/res>",
+      "aboutOf": "Commentaries and Related Works: <res>{{- name}}<\/res>",
       "hit":"{{count}} hit",
       "hit_plural":"{{count}} hits",
       "filter":"Filter Results",
@@ -700,6 +702,7 @@
       "showU":"Show non-released items",
       "toggleM": "Toggle Map",
       "kw":"(Search any)",
+      "refineIn":"Search within these results",
       "nocomm_search":{
          "true":"Exclude commentaries"
       },
@@ -831,6 +834,7 @@
       "closeO":"Close outline",
       "downloadFU": "Download Preview",
       "findT":"Find Texts Related to this {{type}}",
+      "aboutThis":"Commentaries and Related Works",
       "findTP":"Find Material Related to this {{type}}",
       "findTbyP":"Find texts created by this person",
       "findTaboutT":"Find texts about this topic",
@@ -1048,7 +1052,7 @@
       "snippetH":"Hide snippet",
       "scans":{
          "5":"Open Access",
-         "4":"Open Access",
+         "4":"Open Access (partner site)",
          "3":"Internet Archive only",
          "2":"40 pages extract",
          "1":"Not Available",

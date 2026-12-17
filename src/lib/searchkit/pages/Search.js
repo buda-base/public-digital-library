@@ -526,7 +526,8 @@ export class SearchPage extends Component<State, Props>
             <QueryRefCompo that={this} />
             <div className="search inner-search-bar fromSimple">
               <div>
-                <SearchBoxAutocomplete searchAsYouType={false} {...{ that:this, pageFilters, routing, 
+                <SearchBoxAutocomplete searchAsYouType={false} {...{ that:this, routing, 
+                    pageFilters: "", global: !!pageFilters,
                     //advKeyword: this.props.advKeyword != this.state.query ? this.props.advKeyword : this.state.query
                   }} />
               </div>
@@ -543,6 +544,9 @@ export class SearchPage extends Component<State, Props>
               </SimpleBar>
               <div className="main-content">
                 <SearchResultsHeader that={this} {...{ storageRef }}/>
+                { pageFilters && <div className="search refine-search-bar">
+                  <SearchBoxAutocomplete inner={true} searchAsYouType={false} placeholder={I18n.t("search.refineIn")} {...{ that:this, pageFilters, routing }} />
+                </div> }
 
                 <div className="hits">
                   <div className="pagination">

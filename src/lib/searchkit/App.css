@@ -362,8 +362,33 @@ svg.help-workid { opacity:0.55; width:18px; vertical-align: -4px; margin-left:8p
   width:100%;
 }
 
-.inner-search-bar input::placeholder {
+.inner-search-bar input::placeholder,
+.refine-search-bar input::placeholder {
   color:#00000077;
+}
+
+.AppSK .main-content .refine-search-bar {
+  position:relative;
+  max-width:600px;
+  margin:0 0 20px 0;
+}
+
+.AppSK .main-content .refine-search-bar form {
+  margin:0;
+  width:100%;
+}
+
+.AppSK .main-content .refine-search-bar form h2 {
+  display:none;
+}
+
+.AppSK .main-content .refine-search-bar form > input {
+  box-shadow:none;
+  border:none;
+  border-bottom:1px solid black;
+  border-radius:0;
+  padding-left:0;
+  background:transparent;
 }
 
 .AppSK.InnerSearchPage .searchbox > .inner-search-bar:not(#a) > div > form > input {
@@ -1487,36 +1512,36 @@ header .SRHloader {
 }
 
 
-.resource [data-prop="tmp:workHasInstance"] .data:not(#perma) > div:not(.firstImage):not(.browse):not(.header)::after {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .data:not(#perma) > div:not(.firstImage):not(.browse):not(.header)::after {
   content:none;
 }
 
 
-.resource [data-prop="tmp:workHasInstance"] .AppSK {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK {
   padding:0;
 }
 
 
-.resource [data-prop="tmp:workHasInstance"] .AppSK .main-content .result .RID,
-.resource [data-prop="tmp:workHasInstance"] .AppSK .main-content .result .T,
-.resource [data-prop="tmp:workHasInstance"] .AppSK .main-content .result .num-box,
-.resource [data-prop="tmp:workHasInstance"] .AppSK .main-content header,
-.resource [data-prop="tmp:workHasInstance"] .AppSK .content .filter,
-.resource [data-prop="tmp:workHasInstance"] .AppSK .searchbox {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .main-content .result .RID,
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .main-content .result .T,
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .main-content .result .num-box,
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .main-content header,
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .content .filter,
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .searchbox {
   display:none;
 }
 
-.resource [data-prop="tmp:workHasInstance"] .AppSK .content {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .content {
   background:white;
 }
 
 
-.resource [data-prop="tmp:workHasInstance"] .AppSK .content .main-content {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .content .main-content {
   width:100%;
   padding:0;
 }
 
-.resource [data-prop="tmp:workHasInstance"] .AppSK .content .main-content .ais-Hits-list {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .content .main-content .ais-Hits-list {
   /* display: grid;
   grid-template-columns: calc(50% - 20px) calc(50% - 20px); 
   grid-gap:15px; */
@@ -1535,12 +1560,12 @@ header .SRHloader {
   padding-right:35px;
 }
 
-.resource [data-prop="tmp:workHasInstance"] .AppSK.InnerSearchPage.data .content {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK.InnerSearchPage.data .content {
   width:calc(100% + 35px);
   left:0;  
 }
 
-.resource [data-prop="tmp:workHasInstance"] .AppSK .content .main-content .ais-Hits-list li {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .content .main-content .ais-Hits-list li {
   border:none;
   padding:0;
   box-shadow: none;
@@ -1550,103 +1575,103 @@ header .SRHloader {
   break-inside: avoid;
 }
 
-.resource [data-prop="tmp:workHasInstance"] .AppSK .content .main-content .ais-Hits-list li:empty {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .content .main-content .ais-Hits-list li:empty {
   display: none;
 }
 
-.resource [data-prop="tmp:workHasInstance"] .AppSK:not(#a) .main-content .result .thumb.hasImg a {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK:not(#a) .main-content .result .thumb.hasImg a {
   align-items: flex-start;
 }
 
-.resource [data-prop="tmp:workHasInstance"] .AppSK:not(#a) .main-content .result .thumb:not(.hasImg) a {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK:not(#a) .main-content .result .thumb:not(.hasImg) a {
   padding-right:15px;
   box-sizing: border-box;
 }
 
-.resource [data-prop="tmp:workHasInstance"] .AppSK:not(#a) .main-content .result .thumb a,
-.resource [data-prop="tmp:workHasInstance"] .AppSK .main-content .result .thumb {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK:not(#a) .main-content .result .thumb a,
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .main-content .result .thumb {
   width:115px;
 }
 
-.resource [data-prop="tmp:workHasInstance"] .AppSK .main-content .result .thumb.hasImg a .img {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .main-content .result .thumb.hasImg a .img {
   width:100px;
   height:100px;
   border:1px solid #ccc;
   box-sizing: border-box;
 }
 
-.resource [data-prop="tmp:workHasInstance"] .AppSK .main-content .result .thumb.hasImg a .img  img {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .main-content .result .thumb.hasImg a .img  img {
   height:100px;
 }
 
-.resource [data-prop="tmp:workHasInstance"] .AppSK:not(#a) .result .thumb a .RID ~ span {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK:not(#a) .result .thumb a .RID ~ span {
   padding:0;
 }
-.resource [data-prop="tmp:workHasInstance"] .AppSK:not(#a) .result .thumb a .RID ~ span + span:last-child {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK:not(#a) .result .thumb a .RID ~ span + span:last-child {
   padding-right:8px;
 }
 
 
-.resource [data-prop="tmp:workHasInstance"] .AppSK:not(#a) .result .thumb a .RID ~ span svg { 
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK:not(#a) .result .thumb a .RID ~ span svg { 
   position: absolute;
 }
 
-.resource [data-prop="tmp:workHasInstance"] .AppSK .result .data > a > span:not(.T) span {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .result .data > a > span:not(.T) span {
   font-size:14px;
   font-weight:400;
 }
 
-.resource [data-prop="tmp:workHasInstance"] .AppSK .result .data .names > .label + span,
-.resource [data-prop="tmp:workHasInstance"] .AppSK .result .data .names > .label {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .result .data .names > .label + span,
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .result .data .names > .label {
   font-size:13px;
 }
 
-.resource [data-prop="tmp:workHasInstance"] .AppSK .result .data .T + span {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .result .data .T + span {
   margin:0;
 }
 
-.resource [data-prop="tmp:workHasInstance"] .AppSK .result .data .names {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .result .data .names {
   display:inline;
   line-height:22px;
 }
 
-.resource [data-prop="tmp:workHasInstance"] .AppSK .content .main-content .ais-Hits-list li:nth-child(11):last-child,
-.resource [data-prop="tmp:workHasInstance"] .AppSK .content .main-content .ais-Hits-list li:nth-child(n+21) {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .content .main-content .ais-Hits-list li:nth-child(11):last-child,
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .content .main-content .ais-Hits-list li:nth-child(n+21) {
   display: none;
 }
 
-.resource [data-prop="tmp:workHasInstance"] .AppSK .content .main-content .ais-Hits-list li:empty ~ li:nth-child(n+21),
-.resource [data-prop="tmp:workHasInstance"] .AppSK .content .main-content .ais-Hits-list li:empty ~ li:nth-child(11):last-child {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .content .main-content .ais-Hits-list li:empty ~ li:nth-child(n+21),
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .content .main-content .ais-Hits-list li:empty ~ li:nth-child(11):last-child {
   display: block;
 }
 
-.resource [data-prop="tmp:workHasInstance"] .AppSK .content .main-content .ais-Hits-list li:empty ~ li:nth-child(n+21) ~ li:nth-child(n+21) {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .content .main-content .ais-Hits-list li:empty ~ li:nth-child(n+21) ~ li:nth-child(n+21) {
   display: none;
 }
 
 
-.resource [data-prop="tmp:workHasInstance"] .other-versions-nav:not(#a) a {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .other-versions-nav:not(#a) a {
   font-size:13px;
 }
 
-.resource [data-prop="tmp:workHasInstance"] .other-versions-nav > span,
-.resource [data-prop="tmp:workHasInstance"] .other-versions-nav {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .other-versions-nav > span,
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .other-versions-nav {
   display: flex;
   height:auto;
 }
 
-.resource [data-prop="tmp:workHasInstance"] .other-versions-nav {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .other-versions-nav {
   justify-content: space-between;
   align-items: baseline;
   padding:0 35px 0 0;
 }
 
-.resource [data-prop="tmp:workHasInstance"] .other-versions-nav > span:first-child:not(.show) {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .other-versions-nav > span:first-child:not(.show) {
   visibility: hidden;
 
 }
 
-.resource [data-prop="tmp:workHasInstance"] .other-versions-nav > span:first-child {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .other-versions-nav > span:first-child {
   color: #d73449;
   font-weight: 700;
   font-size: 13px;
@@ -1656,7 +1681,7 @@ header .SRHloader {
   cursor: pointer;
 }
 
-.resource [data-prop="tmp:workHasInstance"] .other-versions-nav > span:first-child svg {
+.resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .other-versions-nav > span:first-child svg {
   margin-top:2px;
 }
 
@@ -2477,17 +2502,17 @@ header .SRHloader {
     padding-top:10px;
   }
 
-  .resource [data-prop="tmp:workHasInstance"] .AppSK.InnerSearchPage.data .content {
+  .resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK.InnerSearchPage.data .content {
     width:100%;
   }
 
-  .resource [data-prop="tmp:workHasInstance"] .AppSK .content .main-content .ais-Hits-list {
+  .resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .content .main-content .ais-Hits-list {
     display:flex;
     flex-direction: column;
     padding-right:0;
   }
 
-  .resource [data-prop="tmp:workHasInstance"] .other-versions-nav {
+  .resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .other-versions-nav {
     padding-right:0;
   }
 
@@ -2603,7 +2628,7 @@ header .SRHloader {
     max-width:calc(100% - 30px * 2);
   }
 
-  #root .resource [data-prop="tmp:workHasInstance"] .AppSK .content .main-content {
+  #root .resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .content .main-content {
     padding-top:0;
   }
 
@@ -3252,7 +3277,7 @@ header .SRHloader {
   }
 
 
-  #root .resource [data-prop="tmp:workHasInstance"] .AppSK .content .main-content {
+  #root .resource :is([data-prop="tmp:workHasInstance"],[data-prop="tmp:workIsAboutThis"]) .AppSK .content .main-content {
     padding-top:20px;
   }
 

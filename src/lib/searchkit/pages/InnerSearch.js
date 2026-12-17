@@ -52,7 +52,7 @@ import { initiateApp } from '../../../state/actions';
 const routing = routingConfig()
 
 
-function OtherVersionsNav({ that, RID, srcVersionID }) {
+function OtherVersionsNav({ that, RID, srcVersionID, route = "versions" }) {
 
   const { results } = useInstantSearch();
 
@@ -65,7 +65,7 @@ function OtherVersionsNav({ that, RID, srcVersionID }) {
         : I18n.t("misc.hide") }&nbsp;{that.state.toggled ? <ExpandLess /> : <ExpandMore /> }
     </span>
     <span>
-      <Link to={"/osearch/associated/"+RID+"/search"}>
+      <Link to={"/osearch/"+route+"/"+RID+"/search"}>
         {I18n.t("misc.browseA",{count: results.nbHits - numDiff})}
       </Link>
     </span>
@@ -127,7 +127,7 @@ export class InnerSearchPage extends Component<State, Props>
 
     const storageRef = React.createRef() 
 
-    let { RID, T, recent, isOtherVersions, srcVersionID, noScrollFilters, customFilters, sortByDefault, customPholder, forceSearch  } = this.props
+    let { RID, T, recent, isOtherVersions, isAbout, srcVersionID, noScrollFilters, customFilters, sortByDefault, customPholder, forceSearch  } = this.props
 
     /* // debug sortBy
     if(recent) {
@@ -138,7 +138,7 @@ export class InnerSearchPage extends Component<State, Props>
     if(RID) RID = RID.split(":")[1]
     if(RID && T) {
       
-      pageFilters = (isOtherVersions ? "instanceOf:" : "associated_res:")+RID 
+      pageFilters = (isAbout ? "workIsAbout:" : isOtherVersions ? "instanceOf:" : "associated_res:")+RID 
       placeholder = I18n.t("resource.searchT",{ type: I18n.t("types."+T.toLowerCase()).toLowerCase() } )
       leftTitle = I18n.t("resource.findT"+(T === "Place" ?  "P" : ""),{type:I18n.t("types."+T.toLowerCase())})
   
@@ -238,7 +238,7 @@ export class InnerSearchPage extends Component<State, Props>
                     
                     <HitsWithLabels that={this} {...{ routing, recent:recent&&!sortByDefault, storageRef, isOtherVersions, srcVersionID }} />
                     { isOtherVersions 
-                      ? <OtherVersionsNav {...{ that:this, RID, srcVersionID } }/>
+                      ? <OtherVersionsNav {...{ that:this, RID, srcVersionID, route: isAbout ? "about" : "versions" } }/>
                       : <div className="pagination-bar">
                         <div className="pagination">
                           <Pagination padding={window.innerWidth <= 665 ? 1 : 3}/>

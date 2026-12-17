@@ -339,14 +339,14 @@ function SimpleResourceViewerCompo() {
 }
 
 
-function BaseOSCompo() {
+function BaseOSCompo({ filterField = "associated_res" }) {
    const location = useLocation();
    const navigate = useNavigate();
    const { RID } = useParams()
  
    return <>      
       { RID 
-         ? <SearchPageContainer { ...{ navigate, location, auth } } isOsearch={true} pageFilters={"associated_res:"+RID}/>         
+         ? <SearchPageContainer { ...{ navigate, location, auth } } isOsearch={true} pageFilters={filterField+":"+RID}/>         
          : <SearchPageContainer { ...{ navigate, location, auth } } isOsearch={true}/> }
    </>
 }
@@ -626,6 +626,8 @@ const makeMainRoutes = () => {
                      <Route path="/osearch/search" element={<BaseOSCompo /> } />
 
                      <Route path="/osearch/associated/:RID/search" element={<BaseOSCompo /> }/>                  
+                     <Route path="/osearch/versions/:RID/search" element={<BaseOSCompo filterField="instanceOf" /> }/>
+                     <Route path="/osearch/about/:RID/search" element={<BaseOSCompo filterField="workIsAbout" /> }/>
 
                      <Route path="/tradition/:TRAD/:TYPE/:ID/:ROOT/" element={<TradiCompo/>} />
                      <Route path="/tradition/:TRAD/:TYPE/:ID"  element={<TradiCompo/>} />                           

@@ -34,7 +34,7 @@ export function updateHistory(query, pageFilters) {
 }
   
 
-const redirect = (refine, query, pageFilters, navigate, location, forceSearch) => {
+const redirect = (refine, query, pageFilters, navigate, location, forceSearch, global) => {
   //console.warn("redir:", query, pageFilters)
   updateHistory(query, pageFilters)
   
@@ -42,7 +42,7 @@ const redirect = (refine, query, pageFilters, navigate, location, forceSearch) =
 
   
   const loca = location  
-  if(loca.pathname.startsWith("/search") 
+  if(global || loca.pathname.startsWith("/search") 
     || !loca.pathname.endsWith("/search") && !loca.pathname.endsWith("/show/")  // && !loca.pathname.startsWith("/tradition/") 
        && !pageFilters && !forceSearch){          
              
@@ -70,7 +70,7 @@ const redirect = (refine, query, pageFilters, navigate, location, forceSearch) =
 
 const MAX_ITEMS = 8, MAX_ITEMS_HISTO = 3 
 
-const SearchBoxAction = ({ inputValue, isSearchStalled, refine, pageFilters, onReset, forceSearch }) => {
+const SearchBoxAction = ({ inputValue, isSearchStalled, refine, pageFilters, onReset, forceSearch, global }) => {
 
   const navigate = useNavigate()
   const location = useLocation()
@@ -78,7 +78,7 @@ const SearchBoxAction = ({ inputValue, isSearchStalled, refine, pageFilters, onR
   return (
     <>
       <button type="submit" className="ais-SearchBox-submit" 
-        onClick={()=> redirect(refine, inputValue, pageFilters, navigate, location, forceSearch)}>
+        onClick={()=> redirect(refine, inputValue, pageFilters, navigate, location, forceSearch, global)}>
           {I18n.t("home.search")}
       </button>
       <button
@@ -205,11 +205,12 @@ export const formatResponseForURLSearchParams = (query) => {
 const SearchBoxAutocomplete = (props) => {
   const { query, refine  } = useSearchBox(props);
   const { status, setUiState, indexUiState, results, refresh } = useInstantSearch();
-  const { loading, placeholder, pageFilters, routing, that, inner, forceSearch } = props
+  const { loading, placeholder, pageFilters, routing, that, inner, forceSearch, global } = props
 
   const forceFocus = that?.state.forceFocus
 
-  const [inputValue, setInputValue] = useState(query);
+  // the global bar of a scoped page must not show (nor refine) the scoped query
+  const [inputValue, setInputValue] = useState(global ? "" : query);
   const [isFocused, setIsFocused] = useState(false);
   const [suggestions, setSuggestions] = useState([]);
 
@@ -265,6 +266,7 @@ const SearchBoxAutocomplete = (props) => {
     }    
 
     const handlePopState = (event) => {
+      if(global) return
       let { search } = routing.router.getLocation()
       const r = qs.parse(search, {arrayFormat: 'index'})
       const s = routing.stateMapping.routeToState(r)
@@ -314,8 +316,8 @@ const SearchBoxAutocomplete = (props) => {
     const newQuery = formatResponseForURLSearchParams(item.res);
     setQuery(newQuery);
     setIsFocused(false);
-    redirect(refine, newQuery, pageFilters, navigate, location, forceSearch);    
-  }, [refine, pageFilters, clearFilters])
+    redirect(refine, newQuery, pageFilters, navigate, location, forceSearch, global);    
+  }, [refine, pageFilters, clearFilters, global])
 
   const handleChange = useCallback((newQuery) => {
     setSelected(-1)
@@ -450,6 +452,7 @@ const SearchBoxAutocomplete = (props) => {
         pageFilters={pageFilters}
         onReset={() => setQuery("")}      
         forceSearch={forceSearch}  
+        global={global}
       />
       <SuggestsList
         {...{ selected, setIsFocused, pageFilters }}

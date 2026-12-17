@@ -11,7 +11,7 @@ const getAutocompleteRequest = async (query, filters = "") => {
     // Extraire les valeurs pour chaque type de filtre
     const extractedScopes = filterGroups.map(filter => {
       const [type, value] = filter.split(":");
-      if ((type === "associated_res" || type === "instanceOf") && value) {
+      if ((type === "associated_res" || type === "instanceOf" || type === "workIsAbout") && value) {
         return value;
       } else if (type === "language" || type === "script") {
         return value;

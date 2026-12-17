@@ -29,6 +29,8 @@ function SearchResultsHeader(props) {
   // const { refine } = confProps
 
   const config = (indexUiState?.configure?.filters??"").split(":")  
+  const headerKeys = { associated_res: "result.assocNoT", instanceOf: "result.versionsOf", workIsAbout: "result.aboutOf" }
+  const routeKeys = { associated_res: "associated", instanceOf: "versions", workIsAbout: "about" }
   
   const label = getPropLabel(that, fullUri("bdo:"+config[1]), false, true, undefined, undefined, storageRef?.current)
   
@@ -69,9 +71,9 @@ function SearchResultsHeader(props) {
      puts it in the corner. */
   return <header data-hits={results?.nbHits} data-status={status}>    
     { ["loading"].includes(status) && <Loader className="SRHloader"/>  }
-    { !inner && <>{ config.length > 1 && config[0] === "associated_res" 
+    { !inner && <>{ config.length > 1 && headerKeys[config[0]] 
       ? <h1 class={that.props.locale === "bo" || label?.lang === "bo" ? "has-bo" : ""}>
-        <Trans i18nKey="result.assocNoT" values={{ name: label?.value || config[1] }} components={{ res: <Link to={inner?"/osearch/associated/"+config[1]+"/search":"/show/bdr:"+config[1]} /> }}/>
+        <Trans i18nKey={headerKeys[config[0]]} values={{ name: label?.value || config[1] }} components={{ res: <Link to={inner?"/osearch/"+routeKeys[config[0]]+"/"+config[1]+"/search":"/show/bdr:"+config[1]} /> }}/>
         {!inner && 
             <Link className="close-link" to={"/osearch/search" /*+that.props.history.location.search*/} title={I18n.t("resource.back")}
               //target="_blank" // in a new tab otherwise it won't use the same query if given
