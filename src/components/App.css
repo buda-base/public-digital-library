@@ -13483,11 +13483,14 @@ html:not([lang="bo"]):not([lang^="zh"]):not([lang="km"])
 /* SimpleBar wraps its own scroller inside the panel, so the panel itself must not
    scroll: with overflow:auto still on it the browser drew a second, native pair of
    bars — the vertical one with arrows down the right edge and a horizontal one along
-   the bottom that had nothing to scroll (scrollWidth == clientWidth). */
+   the bottom that had nothing to scroll (scrollWidth == clientWidth). Not overflow:hidden
+   though: SimpleBar reads it on its root as "never scroll" and disables its own scroller;
+   clip draws no bars either and isn't a scroll container. */
 #root .withOutline .ETSBresults > div:not(#a),
 #root .withOutline .monlamResults > div:not(#a),
 #root .resource.etext-outline:not(#a) {
-   overflow: hidden;
+   overflow: visible;
+   overflow: clip;
 }
 
 /* the horizontal track SimpleBar keeps in the DOM for a row that never overflows */
