@@ -1154,7 +1154,7 @@ async function getChunks(iri,next,nb = 10000,useContext = false) {
       let chunk = []
       for(const j of data) {
          for(const c of j.innerHits.chunks.hits) {
-            if(!chunk.some(d => c.sourceAsMap.cstart === d.sourceAsMap.cstart)) chunk.push(c)
+            addChunk(chunk, c)
          }
       }
       chunk = _.orderBy(chunk, (val) => val.sourceAsMap.cstart, ['asc'])
@@ -1193,6 +1193,15 @@ async function getChunks(iri,next,nb = 10000,useContext = false) {
       //store.dispatch(dataActions.chunkError(url,e,iri);
    }
 
+}
+
+// a text starting mid-page gets the same chunk as the previous text, cut at a different start:
+// keep only one copy of any range (in place, the array can be shared with pages already built)
+function addChunk(chunk, c) {
+   const contains = (a, b) => a.sourceAsMap.cstart <= b.sourceAsMap.cstart && b.sourceAsMap.cend <= a.sourceAsMap.cend
+   if(chunk.some(d => contains(d, c))) return
+   for(let i = chunk.length - 1 ; i >= 0 ; i--) if(contains(c, chunk[i])) chunk.splice(i, 1)
+   chunk.push(c)
 }
 
 async function getPages(iri,next,meta) {
@@ -1258,7 +1267,7 @@ async function getPages(iri,next,meta) {
          // skip chunk handling if no match in page anyways
          if(!j.innerHits.etext_pages.hits.length) continue
          for(const c of j.innerHits.chunks.hits) {
-            if(!chunk.some(d => c.sourceAsMap.cstart === d.sourceAsMap.cstart)) chunk.push(c)
+            addChunk(chunk, c)
          }
          for(const p of j.innerHits.etext_pages.hits) {
             if(!pages.some(q => q.sourceAsMap.pnum === p.sourceAsMap.pnum)) { 
