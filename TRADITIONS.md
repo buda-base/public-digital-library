@@ -38,7 +38,7 @@ All of these are outside `subContent.selected`, so they are in both files:
 | `tradition.bo.content` → `genres` (new) | Poetry, History and Notice of Contents moved out of `selected` into their own section ("Poetry, History and Catalogues"). |
 | `tradition.bo.subContent.texts.collection` | The "By Collection" list: EAP1150 and FPL removed (not Tibetan); Gene Smith's collection (PR3KG13) and PR3KG1–PR3KG4 added. |
 | `tradition.pi.content` (new) | `exhibitions`: Fragile Palm Leaves, Khmer Manuscripts, The Great Birth (Vessantara). `known`: four well-known texts (Dhammacakkappavattana Sutta, Dhammapada commentary, Pārājika, the seven books of the Abhidhamma). |
-| `tradition.sa.content` (new) | `exhibitions`: Sanskrit Manuscripts of Nepal, Chanting the Names of Mañjuśrī. `known`: Aṣṭasāhasrikā, Lalitavistara, Lotus Sūtra, Suvarṇaprabhāsa (EAP676 manuscripts, pictures from the British Library's IIIF server). |
+| `tradition.sa.content` (new) | `exhibitions`: Sanskrit Manuscripts of Nepal, Chanting the Names of Mañjuśrī. `collections` (heading `tradition.collections`): IASWR microfilms, Nepalese Sanskrit Manuscripts, the Fanfoyan manuscripts (BDRC's), then the partners' Cambridge Digital Library, University of Tokyo and Hodgson collections, each linking to its `bdr:PR…` page with a description (`tradition.cardDesc.*`, the partners' copied from the landing's `gettingStarted` `collections.big.items.*`; IASWR and Fanfoyan have no Tibetan yet). |
 | `tradition.zh.content` (was empty) | `exhibitions`: The Chinese Buddhist Canon. `known`: Diamond Sūtra, Mañjuśrī-nāmasaṃgīti, Praise of the 21 Tārās, Zangyao. |
 
 ## Things the generation script must keep in mind
@@ -69,6 +69,8 @@ When the Apps Script is next touched, or extended to generate more than
 | `to` | Where the card leads in BUDA. On a section, a pattern for its cards (`:id`, `:rid`). |
 | `landing` | A page of the landing site (exhibition, orientation page) to open instead of `to`, as a plain link. Used only when the install has a landing (`LANDING_PATH`). |
 | `kind` | Second line of the card, from the i18n key `tradition.kind.<kind>`. |
+| `desc` | A description under the name, from the i18n key `tradition.cardDesc.<desc>`; the card is then laid out picture above, text below. |
+| `imgLanding` | A picture of the landing's (`/assets/…`), used instead of `img` where the landing is served (`LANDING_PATH`). |
 | section `kind: "feature"` | Full-width exhibition entries instead of a grid of cards, one per item of `content`: `slug` (the landing's exhibition slug), `img` (the landing's slide picture), `position` (its `object-position`, optional), `imgFallback` (IIIF, for installs without a landing), `to`, `landing`. Text from `tradition.feature.<slug>.{eyebrow,title,lead,body}`, copied from the landing's `exhibitions.<slug>.*` in en/bo/zh, and `tradition.feature.go`. A new exhibition needs its four keys copied over too. |
 
 Section headings come from `tradition.<section id>`, with optional

@@ -33,7 +33,6 @@ const COLUMNS = [
         titleKey: "footer.columns.resources",
         links: [
             { text: "BUDA", href: "/buda" },
-            { labelKey: "footer.links.ocr", href: "https://ocr.bdrc.io/uploads" },
             { labelKey: "footer.links.tools", href: "/tools" },
             // BDRC's Substack, under its own name (a title, so not translated)
             { text: "Digital Dharma", href: "https://bdrc.substack.com/" },

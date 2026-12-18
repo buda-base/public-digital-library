@@ -296,8 +296,11 @@ export class TraditionViewer extends Component<State, Props>
            chosen for the card, as often a white title sheet as a painted board, so it
            takes the book card (.has-cover) whose title is read under the image. */
         const cover = c.img ? null : this.iiifThumb(c.id)
-        const img = c.img ?? cover
+        // imgLanding: a picture of the landing's, served on the shared root only
+        const img = landingUrl(c.imgLanding) ?? c.img ?? cover
         const kind = this.optLabel("tradition.kind."+(c.kind ?? t.kind), c.kind ?? t.kind)
+        // a sentence or two under the name (the collections), from tradition.cardDesc.<desc>
+        const desc = this.optLabel("tradition.cardDesc."+c.desc)
         /* The author the json carries for a work, under its title on the card. `author`
            is what a librarian typed in the spreadsheet and always wins; `authorBatch` is
            what tools/fill_authors.py read out of BDRC's own data for the works the sheet
@@ -312,9 +315,10 @@ export class TraditionViewer extends Component<State, Props>
         const authorNames = author?.value ? splitNames(author.value) : []
         const landing = landingUrl(c.landing)
         const Card = landing ? "a" : Link, target = landing ? { href: landing } : { to: link, onClick: scrollToTop }
-        return <Card {...target} className={(img ? "has-img ":"")+(cover ? "has-cover ":"")+(c.classes??"")}>
+        return <Card {...target} className={(img ? "has-img ":"")+(cover || desc ? "has-cover ":"")+(desc ? "has-desc ":"")+(c.classes??"")}>
           { img && <RetryImg alt="tradition item thumbnail" src={img} loading="lazy" onError={onImgError}/> }
           <span lang={label?.lang}>{label?.value}</span>
+          { desc && <span className="tradi-desc">{desc}</span> }
           { authorNames.length > 0 && <span className="tradi-author" lang={author.lang}>
             { authorNames.map(name => <span className="tradi-author-name">{name}</span>) }
           </span> }

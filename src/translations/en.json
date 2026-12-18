@@ -963,6 +963,15 @@
       "selected":"Selected Works by School",
       "genres":"Poetry, History and Catalogues",
       "known":"Well-known texts",
+      "collections":"Collections",
+      "cardDesc":{
+         "iaswr":"About 450 Buddhist texts from Nepal, from the library of Mana Bajra Bajracharya in Kathmandu, microfilmed in the early 1970s by the Institute for Advanced Studies of World Religions and scanned by the Internet Archive in 2025.",
+         "nepal":"14,000+ pages. Buddhist manuscripts from Newar family collections, photographed in Kathmandu.",
+         "fanfoyan":"Seven manuscripts from Tibet, among them some of the oldest known Sanskrit manuscripts of Madhyamaka texts, copied around 550–650: Nāgārjuna’s Mūlamadhyamakakārikā and Buddhapālita’s commentary on it.",
+         "cudl":"180+ manuscripts from the collections of Cambridge University Library.",
+         "utokyo":"58 texts. Buddhist palm-leaf manuscripts in Sanskrit from the University of Tokyo’s General Library, published with the SAT Daizōkyō Database Committee.",
+         "hodgson":"32 texts. Sanskrit Buddhist manuscripts that Brian Houghton Hodgson, a 19th-century British civil servant in India and Nepal, gave to the Royal Asiatic Society, digitized by the Internet Archive."
+      },
       "recent":"Recent Acquisitions",
       "byTopic":"By Topic",
       "byAuthor":"By Author",

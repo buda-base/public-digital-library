@@ -226,7 +226,10 @@ const MyClearRefinements = (props) => {
 
 export function FiltersSidebar(props) {
 
-  const { that, recent } = props
+  // sortFirst: the sort on top as in the recent list, where a page leaves the search
+  // empty to browse (a tradition's texts) rather than to look for something
+  const { that, recent, sortFirst } = props
+  const sortOnTop = recent || sortFirst
   
   const [request, setRequest] = useState()
 
@@ -240,7 +243,7 @@ export function FiltersSidebar(props) {
   //console.log("sB?", that, indexUiState, sortItems, recent)
 
   const recentWidget = <>
-    <div className={"filter-title "+(recent?"":"MT")} ><p {...recent?{style:{marginTop:0}}:{}}>Sort by</p></div>
+    <div className={"filter-title "+(sortOnTop?"":"MT")} ><p {...sortOnTop?{style:{marginTop:0}}:{}}>Sort by</p></div>
     <span style={{fontSize:"16px"}}>
       <MySortBy recent={recent} />
       {/* <SortBy
@@ -265,7 +268,7 @@ export function FiltersSidebar(props) {
     />
     <br/>
 
-    { recent && recentWidget}
+    { sortOnTop && recentWidget}
 
     { first  && <RefinementListWithLocalLabels that={that} {...first } /> }
 
@@ -281,7 +284,7 @@ export function FiltersSidebar(props) {
     <div className="filter-title MT"><p>{getPropLabel(that,fullUri("tmp:firstScanSyncDate"))}</p></div>
     <CustomDateRange attribute="firstScanSyncDate" /*{...recent?{ defaultBefore: lastMonthFormatted }:{}}*/ {...{request, setRequest}} />
     
-    {!recent && recentWidget}
+    {!sortOnTop && recentWidget}
 
     {recent 
       ? <div style={{fontSize:"20px"}}><br/></div>

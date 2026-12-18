@@ -14192,6 +14192,28 @@ html:not([lang="bo"]):not([lang^="zh"]):not([lang="km"])
    text-align: left;
 }
 
+/* six collections: two rows of three rather than four and two */
+.App.tradition .tradi-card #tradi-collections:not(#a):not(#b) { grid-template-columns: repeat(3, 1fr); }
+
+/* ---- a card with a description (the Sanskrit collections) ----
+ *
+ * Too long to sit on the picture, so the card is laid out as a book (.has-cover, set
+ * along with .has-desc): the picture, the name, then the description in the sans.
+ */
+
+.App.tradition .tradi-card .tradi-cards a.has-desc > span:has(+ .tradi-desc):not(#a):not(#b) {
+   padding-bottom: 4px;
+   font-size: 18px;
+}
+
+.App.tradition .tradi-card .tradi-cards a.has-desc > .tradi-desc:not(#a):not(#b) {
+   padding: 0 16px 16px;
+   font-family: var(--buda-sans) !important;
+   font-size: 13.5px;
+   line-height: 1.5;
+   color: var(--living-sub);
+}
+
 /* several authors: a line each, not a run of names with punctuation between them.
    The sheet's caption rule catches every span under a thumbnail anchor, nested ones
    included, and makes it a centred 75px flex box — hence the reset. */
@@ -14364,6 +14386,7 @@ html:not([lang="bo"]):not([lang^="zh"]):not([lang="km"])
    .App.tradition .tradi-card .tradi-cards:not(#a) { grid-template-columns: repeat(2, 1fr); }
    .App.tradition .tradi-card #tradi-links:not(#a),
    .App.tradition .tradi-card #tradi-selected:not(#a):not(#b),
+   .App.tradition .tradi-card #tradi-collections:not(#a):not(#b),
    .App.tradition .tradi-card .tradi-doors:not(#a):not(#b) { grid-template-columns: repeat(2, 1fr); }
    .App.tradition .tradi-card #tradi-selected > h2:not(#a) { font-size: 30px; }
    .App.tradition .tradi-card #tradi-recent:not(#a) {
@@ -14377,6 +14400,7 @@ html:not([lang="bo"]):not([lang^="zh"]):not([lang="km"])
    .App.tradition .tradi-card .tradi-cards:not(#a),
    .App.tradition .tradi-card #tradi-links:not(#a),
    .App.tradition .tradi-card #tradi-selected:not(#a):not(#b),
+   .App.tradition .tradi-card #tradi-collections:not(#a):not(#b),
    .App.tradition .tradi-card .tradi-doors:not(#a):not(#b) { grid-template-columns: 1fr; }
 }
 

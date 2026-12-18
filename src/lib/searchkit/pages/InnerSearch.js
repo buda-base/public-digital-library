@@ -219,11 +219,11 @@ export class InnerSearchPage extends Component<State, Props>
               <div className="content">
                 {noScrollFilters && !this.state.collapse.settings
                   ? <div className={"filter no-scroll "+(this.state.collapse.settings ? "on":"")}>
-                    <FiltersSidebar that={this} recent={recent&&!sortByDefault}/> 
+                    <FiltersSidebar that={this} recent={recent&&!sortByDefault} sortFirst={!RID && !!customFilters}/> 
                   </div>
                   : <SimpleBar className={"filter "+(this.state.collapse.settings ? "on":"")}> 
                       <IconButton className="close" onClick={toggleSettings}><Close /></IconButton>
-                      <FiltersSidebar that={this} recent={recent&&!sortByDefault}/> 
+                      <FiltersSidebar that={this} recent={recent&&!sortByDefault} sortFirst={!RID && !!customFilters}/> 
                   </SimpleBar> 
                 }
                 <div className="simple-filter-BG" onClick={toggleSettings}></div>
