@@ -1195,13 +1195,25 @@ async function getChunks(iri,next,nb = 10000,useContext = false) {
 
 }
 
-// a text starting mid-page gets the same chunk as the previous text, cut at a different start:
-// keep only one copy of any range (in place, the array can be shared with pages already built)
+// each text of a volume is chunked on its own, so neighbouring texts (one starting mid-page)
+// return the same characters cut at different places: keep only the part of a chunk no other
+// chunk covers yet, so that any range is there once (in place, the array can be shared with
+// pages already built)
 function addChunk(chunk, c) {
-   const contains = (a, b) => a.sourceAsMap.cstart <= b.sourceAsMap.cstart && b.sourceAsMap.cend <= a.sourceAsMap.cend
-   if(chunk.some(d => contains(d, c))) return
-   for(let i = chunk.length - 1 ; i >= 0 ; i--) if(contains(c, chunk[i])) chunk.splice(i, 1)
-   chunk.push(c)
+   const { cstart, cend } = c.sourceAsMap
+   const covered = chunk.map(d => d.sourceAsMap).filter(d => d.cstart < cend && cstart < d.cend)
+   let from = cstart
+   const pieces = []
+   for(const d of _.orderBy(covered, "cstart")) {
+      if(d.cstart > from) pieces.push([from, d.cstart])
+      from = Math.max(from, d.cend)
+   }
+   if(from < cend) pieces.push([from, cend])
+   const k = Object.keys(c.sourceAsMap).find(t => t.startsWith("text_"))
+   for(const [s, e] of pieces) {
+      if(s === cstart && e === cend) chunk.push(c)
+      else chunk.push({ ...c, sourceAsMap:{ ...c.sourceAsMap, cstart:s, cend:e, ...k ? { [k]:c.sourceAsMap[k]?.substring(s - cstart, e - cstart) } : {} } })
+   }
 }
 
 async function getPages(iri,next,meta) {
@@ -1281,7 +1293,7 @@ async function getPages(iri,next,meta) {
       }
       pages = _.orderBy(pages, (val) => val.sourceAsMap.cstart, ['asc'])   
       if(!hasPages && pages.length) pages[pages.length-1].sourceAsMap.cend ++
-      chunk = _.orderBy(chunk, [(val) => val.id,(val) => val.sourceAsMap.cstart], ['asc', 'asc'])
+      chunk.sort((a, b) => a.sourceAsMap.cstart - b.sourceAsMap.cstart)
 
       let sortedSpans = []
       if(spans.length) {
