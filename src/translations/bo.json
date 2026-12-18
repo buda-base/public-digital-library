@@ -359,7 +359,7 @@
       "tmp:BDRCworkId":"བརྩམས་ཆོས་ཀྱི་ཤོག་ངོས།",
       "bdr:PartTypeCodicologicalVolume": "ལག་བྲིས་སོགས་ལ་དཔྱད་པའི་རིག་པའི་འབོར་ཚད།",
       "tmp:topic": "ཁོང་གི་སྐོར།",
-      "tmp:by":" | by: ",
+      "tmp:by":"| by:",
       "tmp:notAvailableYet":"ད་དུང་སྒྲུབ་མེད།"
    },
    "guided":{
