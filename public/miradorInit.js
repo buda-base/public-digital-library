@@ -36,6 +36,8 @@ const mainToken = urlParams.get('token')
 const urlToken = urlParams.get('urlToken')
 setAppToken(mainToken)
 setAppToken(urlToken)
+// sent by Mirador on info.json requests, see iiifAuthHeaders in miradorSetup.js
+if(origin && (mainToken || urlToken)) window.bdrcIiifToken = mainToken || urlToken
 
 let waiter = setInterval( async ()=>{
    console.log("waiting")
