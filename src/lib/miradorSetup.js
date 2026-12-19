@@ -513,6 +513,16 @@ async function hasEtextPage(manifest, resID) {
 const NB_PAGES = 20 ; 
 let etextPages = {};
 
+// token of the embedded reader (set by miradorInit.js) or of the logged in user
+export function iiifAuthHeaders() {
+   let token = window.bdrcIiifToken
+   if(!token) {
+      const expiresAt = JSON.parse(localStorage.getItem('expires_at') || "0")
+      if(new Date().getTime() < expiresAt) token = localStorage.getItem('id_token')
+   }
+   return token ? { "Authorization": "Bearer " + token } : {}
+}
+
 export async function miradorConfig(data, manifest, canvasID, useCredentials, langList, cornerButton, resID, locale, etextLang)
 {
    loggergen.log("mConf:",cornerButton,data,resID,manifest)
@@ -589,7 +599,10 @@ export async function miradorConfig(data, manifest, canvasID, useCredentials, la
 
       windowSettings: {
          resID,
-         ajaxWithCredentials:true, //useCredentials, // try always true (cf #506)
+         // info.json requests carry the token (IIIF Auth) instead of cookies, so that
+         // the IIIF server can answer them with Access-Control-Allow-Origin: *
+         ajaxWithCredentials:false,
+         ajaxHeaders: iiifAuthHeaders,
          sidePanelVisible: false,
          labelToString,         
          getEtextPage: await hasEtextPage(manifest, resID),
