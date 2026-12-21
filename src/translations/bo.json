@@ -400,7 +400,7 @@
       "expandC": "མང་ཙམ་སྟོན།",
       "hideC": "སྐུང་།",
       "openE": "ཡིག་རྐྱང་ཀློག",
-      "openEin": "གློག་རྡུལ་ཡི་གེ་ནང་སྟོན།",
+      "openEin": "ཡིག་རྐྱང་ནང་སྟོན།",
       "hasInstance": "དཔེ་རྒྱུན་ {{count,counttobo}} ཡོད།",
       "hasInstance_plural": "དཔེ་རྒྱུན་ {{count,counttobo}} ཡོད།",
       "assoc": "{{type}} འདི་དག་དང་འབྲེལ་ཡོད་: <res to='/show/{{- rid}}'>{{- name}}<\/res>",
