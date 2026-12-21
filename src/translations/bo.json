@@ -421,7 +421,7 @@
       "hitKW_plural":"\"{{kw}}\"དང་ཚིག་མཚུངས་རྙེད་པ་ {{count}} ",
       "added":"{{date}}",
       "inRootInstanceS": "ནང་དུ།",
-      "nHitET":"གློག་རྡུལ་ཡི་གེ་ནང་མཚུངས།",
+      "nHitET":"ཡིག་རྐྱང་ནང་མཚུངས།",
       "nHitET_plural":"གློག་རྡུལ་ཡི་གེ་ནང་མཚུངས།",
       "inSeries":"{{issueName}} ནང་།"
    },
