@@ -53,7 +53,7 @@
             "text":"<parag>គន្ថនិទ្ទេសដែលពាក់ព័ន្ធ និងធនធានបន្ទាប់បន្សំដែលទាក់ទងនឹងសាស្ត្រាស្លឹករឹតកម្ពុជា <nbsp>—មកដល់ឆាប់ៗនេះ</nbsp>។ </parag>"
          }
       },
-      "help":"<bold>Please consult the <lk href='/buda-user-guide'>user guide</lk> and <lk href='https://www.bdrc.io/buda-user-guide/frequently-asked-questions/?living=true'>FAQ</lk> to learn more about BUDA</bold>",
+      "help":"",
       "all-collections":"All collections",
       "female-authors":"Female authors",
       "works-by-female-authors":"Works by female authors",
@@ -191,7 +191,8 @@
       },
       "donate2":"Donate to BDRC",
       "support":"We need your support",
-      "placeHda":"Search the Digital Archives"
+      "placeHda":"Search the Digital Archives",
+      "placeCollections":"Search the collections"
    },
    "Lsidebar": {
       "sortBy": {
@@ -372,6 +373,8 @@
       "tmp:nocomm_search":"Exclude",
       "tmp:firstScanSyncDate":"First scan date",
       "bdr:PartTypeText": "Text in outline",
+      "bdr:PartTypeEditorial": "Editorial content",
+      "bdo:type": "Type",
       "tmp:associatedTradition":"Tradition",
       "tmp:notAvailable":"Not available",
       "tmp:hasInstance":"Version of this work",
@@ -434,9 +437,12 @@
       "dDate":"d. {{num}}",
       "fDate":"fl. {{num}}",
       "assocNoT": "Search Results Related To: <res>{{- name}}<\/res>",
+      "versionsOf": "Versions of: <res>{{- name}}<\/res>",
+      "aboutOf": "Commentaries and Related Works: <res>{{- name}}<\/res>",
       "hit":"{{count}} hit",
       "hit_plural":"{{count}} hits",
       "filter":"Filter Results",
+      "perPage":"Results per page",
       "search":"Search Results",
       "hitKW":"{{count}} hit for \"{{kw}}\"",
       "hitKW_plural":"{{count}} hits for \"{{kw}}\"",
@@ -698,6 +704,7 @@
       "showU":"បង្ហាញធាតុដែលមិនត្រូវបានចុះផ្សាយ",
       "toggleM": "បិទបើកផែនទី",
       "kw":"(ស្វែងរកណាមួយ)",
+      "refineIn":"Search within these results",
       "nocomm_search":{
          "true":"Exclude commentaries"
       },
@@ -829,6 +836,7 @@
       "closeO":"Close outline",
       "downloadFU": "Download Preview",
       "findT":"Find Texts Related to this {{type}}",
+      "aboutThis":"Commentaries and Related Works",
       "findTP":"Find Material Related to this {{type}}",
       "findTbyP":"Find texts created by this person",
       "findTaboutT":"Find texts about this topic",
@@ -866,6 +874,46 @@
       "lastPof": "Last page of {{type}}"
    },
    "tradition":{
+      "feature":{
+         "go":"Enter the exhibition →",
+         "chinese-canon":{
+            "eyebrow":"Chinese · China, Korea, Japan",
+            "title":"The Chinese Buddhist Canon",
+            "lead":"One canon, fourteen editions: a thousand years of carving, printing and reprinting the Buddhist scriptures in Chinese.",
+            "body":"From the Kaibao canon, the first ever printed, to the Taishō of the 1920s — scrolls, folded books, stone rubbings and modern sets, each edition reproduced in the BDRC library."
+         },
+         "nepal":{
+            "eyebrow":"Sanskrit · Nepal",
+            "title":"Sanskrit Manuscripts of Nepal",
+            "lead":"Two hundred Buddhist manuscripts from Newar family collections, photographed in Kathmandu.",
+            "body":"Ritual manuals, stories, hymns and sūtras in Sanskrit, written in Newa and Devanagari script and copied between the seventeenth and the twentieth century, from a tradition that kept Sanskrit Buddhism alive when it had died out in India."
+         },
+         "namasamgiti":{
+            "eyebrow":"Sanskrit & Tibetan · Nepal to Mongolia",
+            "title":"Chanting the Names of Mañjuśrī",
+            "lead":"The Nāmasaṃgīti, one short tantra in Newar manuscripts, at the head of the Kangyur's tantras, and in Mongolian prints.",
+            "body":"A hymn of names to the bodhisattva of wisdom: Sanskrit copies from the Kathmandu Valley in three scripts, its place at the opening of the tantras in ten Kangyurs, and the prints and manuscripts Mongolian readers recited every day."
+         },
+         "khmer":{
+            "eyebrow":"Khmer & Pali · Cambodia",
+            "title":"Khmer Manuscripts",
+            "lead":"Twelve thousand palm-leaf manuscripts from Cambodia's monasteries, read online.",
+            "body":"Doctrine and verse, codes of conduct and classical novels, the Vessantara and the seven books of the Abhidhamma, copied on palm leaf and folding paper: what Cambodia's monasteries kept, photographed in the field and recovered from the films of the 1990s."
+         },
+         "vessantara":{
+            "eyebrow":"Khmer · Cambodia",
+            "title":"The Great Birth",
+            "lead":"The Vessantara Jātaka, the prince who gave everything away, in 159 Cambodian palm-leaf manuscripts.",
+            "body":"The last life of the Buddha-to-be before his awakening, told in thirteen sections and recited in full every year: lacquered bundles tied with coloured cords, incised leaves, copies in Pali, and the same manuscripts filmed decades ago and photographed again in colour."
+         },
+         "fpl":{
+            "eyebrow":"Pali · Myanmar",
+            "title":"Fragile Palm Leaves",
+            "lead":"Eleven thousand palm-leaf bundles, catalogued in Nonthaburi and photographed leaf by leaf.",
+            "body":"Explore a curated digital experience of Southeast Asian Buddhist manuscripts. Discover the intricate script work, ancient conservation techniques, and the diverse regional traditions preserved on these delicate organic materials from the Pali tradition."
+         }
+      },
+      "exhibitions":"Online exhibitions",
       "boT":"Tibetan Tradition",
       "piT":"Pali / SEA Tradition",
       "saT":"Sanskrit Tradition",
@@ -877,11 +925,55 @@
          "zhT":"Chinese Tradition",
          "recent":"Recent Acquisitions"
       },
+      "desc":{
+         "boT":"The largest corpus in the archive: canonical collections, collected works, and the writings of every school — from Bon to the Rime movement.",
+         "piT":"Palm-leaf manuscripts and printed texts of the Theravāda world — Thailand, Cambodia, Laos and Burma — in Pali and in the languages and scripts of the region.",
+         "saT":"Buddhist texts in Sanskrit, the language of much of the Indian canon, many of them palm-leaf and paper manuscripts preserved in Nepal.",
+         "zhT":"The Buddhist scriptures in Chinese, carved again and again over a thousand years: from the Kaibao canon, the first ever printed, to the Taishō of the 1920s — scrolls, folded books, stone rubbings and modern typeset sets."
+      },
+      "eyebrow":{
+         "recent":"The living archive",
+         "bo":{
+            "selected":"Nine doors"
+         }
+      },
+      "blurb":{
+         "known":"A few celebrated texts, their scans open to all.",
+         "bo":{
+            "selected":"Each door opens on a curated selection: the root texts, collected works, and commentaries that define the lineage."
+         }
+      },
+      "searchTopic":"Search the texts",
+      "nTexts":"{{count}} text",
+      "nTexts_plural":"{{count}} texts",
+      "nTopics":"{{count}} topic",
+      "nTopics_plural":"{{count}} topics",
+      "kind":{
+         "kangyurDerge":"Derge Kangyur",
+         "tengyurDerge":"Derge Tengyur",
+         "editions":"Editions",
+         "commentary":"Commentary",
+         "texts":"Texts",
+         "persons":"Persons",
+         "places":"Places",
+         "place":"Place"
+      },
       "all":"All texts",
       "links":"Quick Links",
       "persons":"Persons",
       "places":"Places",
       "selected":"Selected Works by School",
+      "genres":"Poetry, History and Catalogues",
+      "known":"Well-known texts",
+      "collections":"Collections",
+      "cardDesc":{
+         "iaswr":"About 450 Buddhist texts from Nepal, from the library of Mana Bajra Bajracharya in Kathmandu, microfilmed in the early 1970s by the Institute for Advanced Studies of World Religions and scanned by the Internet Archive in 2025.",
+         "nepal":"14,000+ pages. Buddhist manuscripts from Newar family collections, photographed in Kathmandu.",
+         "fanfoyan":"Seven manuscripts from Tibet, among them some of the oldest known Sanskrit manuscripts of Madhyamaka texts, copied around 550–650: Nāgārjuna’s Mūlamadhyamakakārikā and Buddhapālita’s commentary on it.",
+         "cudl":"180+ manuscripts from the collections of Cambridge University Library.",
+         "utokyo":"58 texts. Buddhist palm-leaf manuscripts in Sanskrit from the University of Tokyo’s General Library, published with the SAT Daizōkyō Database Committee.",
+         "hodgson":"32 texts. Sanskrit Buddhist manuscripts that Brian Houghton Hodgson, a 19th-century British civil servant in India and Nepal, gave to the Royal Asiatic Society, digitized by the Internet Archive."
+      },
       "recent":"Recent Acquisitions",
       "byTopic":"By Topic",
       "byAuthor":"By Author",
@@ -957,7 +1049,7 @@
       "credentials": "ប្រសិនបើអ្នកមានព័ត៌មានបញ្ជាក់គ្រប់គ្រាន់ក្នុងការចូលប្រើប្រាស់ចំពោះឯកសារស្កែនទាំងអស់នេះពីកាងារនេះ។",
       "notyet": "មិនទាន់មានរូបភាព។",
       "error": "An error occurred while trying to access the images",
-      "generic": "BDRC បានរឹតត្បិតការចូលប្រើប្រាស់ការងារនេះដោយយោងទៅតាមគោលការណ៍ចូលប្រើប្រាស់របស់យើង។ អ្នកអាចអានគោលការណ៍ទាំងនោះនៅទីនេះ៖ <policies href='https://bdrc.io/access-policies/?living=true' target='_blank'>https://bdrc.io/access-policies/</policies>",
+      "generic": "BDRC has restricted access to this work in accordance with our access policies. You can read those policies here: <policies href='https://bdrc.io/access-policies/?living=true' target='_blank'>https://bdrc.io/access-policies/<\/policies>",
       "OCR": "",
       "quality0": "We apologize for the poor quality of these scans, which might be in the wrong order or have other issues which may make them difficult to read. Because these may still be useful for scholarship, research or practice, we have chosen to make these available, while we continue to search for higher quality images.",
       "fairUseIA1": "ការងារនេះគឺ<bold>ត្រូវបានរក្សាសិទ្ធិដោយភាគីទីបី</bold>។ ជាលទ្ធផល BDRC អាចត្រឹមតែផ្តល់ជូនផ្នែកមួយចំនួនដែលមានការកំណត់សម្រាប់ការសិក្សា និងស្រាវជ្រាវឯកជនប៉ុណ្ណោះ។ អត្ថបទពេញលេញនៃការងារនេះអាចរកបាននៅលើ បណ្ណសារអ៊ីនធឺណិតដែលជាដៃគូជិតស្និទ្ធរបស់យើង តាមរយៈកម្មវិធីបណ្ណាល័យបើកចំហរបស់ពួកគេ។",
@@ -1049,7 +1141,42 @@
       "order": "ស្នើសុំ",
       "join": "ចូលរួមជាមួយព្រឹត្តិបត្រព័ត៌មានរបស់យើង និងទទួលបានព័ត៌មានថ្មីៗ",
       "subscribe": "ជាវ",
-      "support": "គាំទ្របេសកកម្មនៃការអភិរក្ស និងការចូលប្រើប្រាស់របស់យើង"
+      "support": "គាំទ្របេសកកម្មនៃការអភិរក្ស និងការចូលប្រើប្រាស់របស់យើង",
+      "description": "Digitizing and preserving the world's Buddhist textual heritage since 1999. A 501(c)(3) non-profit organization.",
+      "shareAria": "Share this page",
+      "emailAria": "Email BDRC",
+      "facebookAria": "BDRC on Facebook",
+      "linkedinAria": "BDRC on LinkedIn",
+      "instagramAria": "BDRC on Instagram",
+      "copyright": "© 2026 Buddhist Digital Resource Center. All rights reserved.",
+      "columns": {
+         "resources": "Resources",
+         "organization": "Organization",
+         "support": "Support",
+         "legal": "Legal"
+      },
+      "links": {
+         "readingRoom": "Reading Room",
+         "apiDocs": "API Documentation",
+         "librarian": "Ask a librarian",
+         "etexts": "E-Texts & OCR",
+         "ourStory": "Our Story",
+         "geneSmith": "The Gene Smith Legacy",
+         "whoWeAre": "Who we are",
+         "contact": "Contact Us",
+         "privacy": "Privacy Policy",
+         "terms": "Terms of Access",
+         "cookies": "Cookie Settings",
+         "ocr": "OCR & AI Tools",
+         "tools": "Tools",
+         "programs": "Programs",
+         "news": "News & blog",
+         "partners": "Partners",
+         "donate": "Donate",
+         "dharmaProtectors": "Dharma Protectors' Circle",
+         "print": "Order printed copies",
+         "newsletter": "Newsletter"
+      }
    },
    "viewer":{
       "_dash":" — ",
