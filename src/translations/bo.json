@@ -21,7 +21,7 @@
       "titleBDRC3": "ལྟེ་གནས།",
       "archives1": "བུདྡྷ་དྲ་ཐོག་",
       "archives2": "དཔེ་མཛོད།",
-      "by": "",
+      "by": "ནང་བསྟན་དཔེ་ཚོགས་ལྟེ་གནས།",
       "subtitle": "ནང་བསྟན་གཞུང་ལུགས་ལྟ་ཀློག་རྒྱ་ཆེར་བྱ་སའི་དྲ་སྟེགས་འདི་ནས་ངེད་ཚོགས་པ་གཙོར་བྱས་པའི་ཚོགས་པ་དུ་མས་འཚོལ་བསྡུ་བྱས་པའི་དཔེ་ཆའི་ཤོག་ལྷེ་ས་ཡ་མང་པོ་ལྟ་ཀློག་བྱེད་ཐུབ།",
       "message": "ནང་བསྟན་དཔེ་ཚོགས་ལྟེ་གནས་ཀྱི་དྲྭ་ཐོག་དཔེ་མཛོད་གསར་པར་ཕེབས་པར་དགའ་བསུ་ཞུ།",
       "submessage": "ཉམས་ཞིབ་ཞིབ་ཚགས་པ་དང་སྔར་ལས་མགྱོགས་པ་ཡོང་ཕྱིར་འདིའི་ནང་ཁྱད་ཆོས་དང་རྒྱུ་ཆ་གསར་པ། ལག་ཆ་གསར་པ་མང་པོ་ཁ་སྣོན་བྱས་ཡོད།",
@@ -53,7 +53,7 @@
             "text":"<parag>ཁམ་བྷོ་ཊའི་བྲིས་དཔེ་དང་འབྲེལ་བའི་དཔེ་ཐོ་དང་རྒྱུ་ཆ་གཞན་ཁག་ཅིག<nbsp>—སླེབ་ལ་ཉེ།</nbsp>. </parag>"
          }
       },
-      "help":"",
+      "help":"<bold>BUDA དཔེ་མཛོད་ཀྱི་སྐོར་ལ་ཤེས་རྟོགས་ཆེད་ <lk href='/buda-user-guide'>བཀོལ་སྤྱོད་ལམ་སྟོན་</lk> དང་ <lk href='https://www.bdrc.io/buda-user-guide/frequently-asked-questions/?living=true'>དོགས་གཅོད་དྲི་བ་ཁག་ལ་</lk> གཟིགས།</bold>",
       "all-collections":"ཕྱོགས་བསྒྲིགས་ཆ་ཚང་།",
       "female-authors":"བུད་མེད་རྩོམ་པ་བོ།",
       "works-by-female-authors":"བུད་མེད་རྩོམ་པ་བོའི་བརྩམས་ཆོས་ཁག",
@@ -71,7 +71,7 @@
          "intro": "The newest scans to join the collection. Make a new search, or refine with the filters to find exactly what you are looking for."
       },
       "support": {
-         "title": "Help us preserve the next 30 million pages"
+         "title": "ཤོག་གྲངས་ས་ཡ་ ༣༠ རྗེས་མ་སྲུང་སྐྱོབ་བྱེད་པར་རོགས་གནང་།"
       }
    },
    "types": {
@@ -192,7 +192,7 @@
       "donate2":"BDRC ལ་ཞལ་འདེབས་གནང་།",
       "support":"ང་ཚོར་ཁྱེད་ཀྱི་རྒྱབ་སྐྱོར་དགོས།",
       "placeHda":"བརྙན་རྫས་ཡིག་མཛོད་འཚོལ་ཞིབ།",
-      "placeCollections":"Search the collections"
+      "placeCollections":"དཔེ་ཚོགས་ནང་འཚོལ།"
    },
    "Lsidebar": {
       "sortBy": {
@@ -875,45 +875,45 @@
    },
    "tradition":{
       "feature":{
-         "go":"Enter the exhibition →",
+         "go":"འགྲེམས་སྟོན་ལ་འཇུག →",
          "chinese-canon":{
-            "eyebrow":"Chinese · China, Korea, Japan",
-            "title":"The Chinese Buddhist Canon",
-            "lead":"One canon, fourteen editions: a thousand years of carving, printing and reprinting the Buddhist scriptures in Chinese.",
-            "body":"From the Kaibao canon, the first ever printed, to the Taishō of the 1920s — scrolls, folded books, stone rubbings and modern sets, each edition reproduced in the BDRC library."
+            "eyebrow":"རྒྱ་ཡིག · རྒྱ་ནག ཀོ་རི་ཡ། ཉི་ཧོང་།",
+            "title":"རྒྱ་ནག་གི་ནང་བསྟན་བཀའ་བསྟན།",
+            "lead":"བཀའ་བསྟན་གཅིག་ལ་པར་གཞི་བཅུ་བཞི། རྒྱ་ཡིག་ནང་བསྟན་གསུང་རབ་བརྐོ་དཔར་བྱས་པའི་ལོ་སྟོང་།",
+            "body":"ཐོག་མར་དཔར་བའི་ཁེ་པའོ་བཀའ་བསྟན་ནས་ ༡༩༢༠ ལོ་རབས་ཀྱི་ཐའེ་ཧྲའོ་བར། ཤོག་དྲིལ་དང་དཔེ་ཆ་ལྟེབ་མ། རྡོ་ལེབ་ཀྱི་པར་གཞུག དེང་རབས་ཀྱི་པར་གཞི་བཅས། པར་གཞི་རེ་རེ་ BDRC ཡི་དཔེ་མཛོད་དུ་འདྲ་དཔར་ཐོག་ཡོད།"
          },
          "nepal":{
-            "eyebrow":"Sanskrit · Nepal",
-            "title":"Sanskrit Manuscripts of Nepal",
-            "lead":"Two hundred Buddhist manuscripts from Newar family collections, photographed in Kathmandu.",
-            "body":"Ritual manuals, stories, hymns and sūtras in Sanskrit, written in Newa and Devanagari script and copied between the seventeenth and the twentieth century, from a tradition that kept Sanskrit Buddhism alive when it had died out in India."
+            "eyebrow":"ལེགས་སྦྱར་སྐད། · བལ་ཡུལ།",
+            "title":"བལ་ཡུལ་གྱི་ལེགས་སྦྱར་བྲིས་མ།",
+            "lead":"ནེ་ཝར་ཁྱིམ་ཚང་གི་ཉར་ཚགས་ནས་ཐོན་པའི་ནང་བསྟན་བྲིས་མ་ཉིས་བརྒྱ། ཡམ་བུ་རུ་པར་བླངས།",
+            "body":"ལེགས་སྦྱར་སྐད་ཀྱི་ཆོ་ག་དང་གཏམ་རྒྱུད། བསྟོད་པ། མདོ་བཅས་ནེ་ཝ་དང་དེ་ཝ་ན་ག་རིའི་ཡི་གེས་བྲིས་ཤིང་། དུས་རབས་བཅུ་བདུན་པ་ནས་ཉི་ཤུ་པའི་བར་བཤུས་པ་སྟེ། རྒྱ་གར་དུ་ནུབ་པའི་རྗེས་སུ་ལེགས་སྦྱར་གྱི་ནང་བསྟན་གསོན་པོར་བསྲུངས་པའི་སྲོལ་རྒྱུན་ཞིག་གི་ཡིན།"
          },
          "namasamgiti":{
-            "eyebrow":"Sanskrit & Tibetan · Nepal to Mongolia",
-            "title":"Chanting the Names of Mañjuśrī",
-            "lead":"The Nāmasaṃgīti, one short tantra in Newar manuscripts, at the head of the Kangyur's tantras, and in Mongolian prints.",
-            "body":"A hymn of names to the bodhisattva of wisdom: Sanskrit copies from the Kathmandu Valley in three scripts, its place at the opening of the tantras in ten Kangyurs, and the prints and manuscripts Mongolian readers recited every day."
+            "eyebrow":"ལེགས་སྦྱར་དང་བོད་ཡིག · བལ་ཡུལ་ནས་སོག་ཡུལ་བར།",
+            "title":"འཇམ་དཔལ་གྱི་མཚན་ཡང་དག་པར་བརྗོད་པ།",
+            "lead":"མཚན་བརྗོད་ནི་རྒྱུད་ཐུང་ངུ་ཞིག་སྟེ། ནེ་ཝར་གྱི་བྲིས་མ་དང་། བཀའ་འགྱུར་གྱི་རྒྱུད་སྡེའི་ཐོག་མ། སོག་པོའི་དཔར་མ་རྣམས་སུ་ཡོད།",
+            "body":"ཤེས་རབ་ཀྱི་བྱང་ཆུབ་སེམས་དཔའ་ལ་མཚན་གྱིས་བསྟོད་པ། ཁ་ཐ་མན་ཌུའི་ལུང་གཤོང་ནས་ཡི་གེ་རིགས་གསུམ་གྱིས་བྲིས་པའི་ལེགས་སྦྱར་དཔེ་ཆ། བཀའ་འགྱུར་བཅུའི་རྒྱུད་སྡེའི་ཐོག་མར་ཡོད་པའི་གནས། སོག་པོའི་ཀློག་པ་པོས་ཉིན་རེར་འདོན་པའི་དཔར་མ་དང་བྲིས་མ།"
          },
          "khmer":{
-            "eyebrow":"Khmer & Pali · Cambodia",
-            "title":"Khmer Manuscripts",
-            "lead":"Twelve thousand palm-leaf manuscripts from Cambodia's monasteries, read online.",
-            "body":"Doctrine and verse, codes of conduct and classical novels, the Vessantara and the seven books of the Abhidhamma, copied on palm leaf and folding paper: what Cambodia's monasteries kept, photographed in the field and recovered from the films of the 1990s."
+            "eyebrow":"ཁ་མེར་དང་པཱ་ལི། · ཁམ་བྷོ་ཌི་ཡ།",
+            "title":"ཁ་མེར་གྱི་བྲིས་མ།",
+            "lead":"ཁམ་བྷོ་ཌི་ཡའི་དགོན་པ་ཁག་གི་ཏ་ལའི་ལོ་མའི་བྲིས་མ་ཁྲི་གཅིག་སྟོང་གཉིས་ལྷག་དྲ་ཐོག་ཏུ་ཀློག་ཐུབ།",
+            "body":"ཆོས་གཞུང་དང་ཚིགས་བཅད། སྤྱོད་ཚུལ་གྱི་བསླབ་བྱ་དང་སྔ་རབས་ཀྱི་སྒྲུང་། རྒྱལ་བུ་དྲི་མེད་ཀུན་ལྡན་དང་མངོན་པའི་སྡེ་བདུན་བཅས་ཏ་ལའི་ལོ་མ་དང་ཤོག་བུ་ལྟེབ་མར་བཤུས་པ་སྟེ། ཁམ་བྷོ་ཌི་ཡའི་དགོན་པས་ཉར་བ་རྣམས་ས་གནས་སུ་པར་བླངས་པ་དང་། ༡༩༩༠ ལོ་རབས་ཀྱི་པར་ཤོག་ལས་བསྐྱར་དུ་རྙེད་པ།"
          },
          "vessantara":{
-            "eyebrow":"Khmer · Cambodia",
-            "title":"The Great Birth",
-            "lead":"The Vessantara Jātaka, the prince who gave everything away, in 159 Cambodian palm-leaf manuscripts.",
-            "body":"The last life of the Buddha-to-be before his awakening, told in thirteen sections and recited in full every year: lacquered bundles tied with coloured cords, incised leaves, copies in Pali, and the same manuscripts filmed decades ago and photographed again in colour."
+            "eyebrow":"ཁ་མེར། · ཁམ་པོ་ཌི་ཡ།",
+            "title":"སྐྱེས་རབས་ཆེན་པོ།",
+            "lead":"རྒྱལ་བུ་ཐམས་ཅད་སྒྲོལ་གྱི་སྐྱེས་རབས། ཅང་མ་ལུས་པ་བཏང་བའི་རྒྱལ་བུ། ཁམ་པོ་ཌི་ཡའི་ཏ་ལའི་ལོ་མའི་བྲིས་མ་ ༡༥༩ ནང་།",
+            "body":"བྱང་ཆུབ་སེམས་དཔའི་བྱང་ཆུབ་པའི་སྔོན་གྱི་སྐྱེ་བ་ཐ་མ། ལེའུ་བཅུ་གསུམ་དུ་བཤད་ཅིང་ལོ་རེར་ཆ་ཚང་འདོན། རྩི་བྱུགས་ཐུམ་བུ་ཚོན་སྐུད་ཀྱིས་བཅིངས་པ། བརྐོས་པའི་ཤོག་ལྷེ། པཱ་ལིའི་དཔེ་ཆ། ལོ་བཅུ་ཕྲག་མང་པོའི་སྔོན་དུ་ཟློག་པར་དུ་བླངས་པའི་བྲིས་མ་དེ་དག་ཉིད་ཚོན་མདོག་ཅན་དུ་ཡང་བསྐྱར་པར་བླངས།"
          },
          "fpl":{
-            "eyebrow":"Pali · Myanmar",
-            "title":"Fragile Palm Leaves",
-            "lead":"Eleven thousand palm-leaf bundles, catalogued in Nonthaburi and photographed leaf by leaf.",
-            "body":"Explore a curated digital experience of Southeast Asian Buddhist manuscripts. Discover the intricate script work, ancient conservation techniques, and the diverse regional traditions preserved on these delicate organic materials from the Pali tradition."
+            "eyebrow":"པཱ་ལི། · འབར་མ།",
+            "title":"Fragile Palm Leaves ཏཱ་ལའི་ལོ་མ།",
+            "lead":"ཏ་ལའི་ལོ་མའི་དཔེ་ཆ་ཁྲི་གཅིག་ལྷག ནོན་ཐ་བུ་རི་རུ་དཀར་ཆག་བཟོས་ནས་ཤོག་ལྷེ་རེ་རེ་བཞིན་པར་བླངས།",
+            "body":"ཤར་ལྷོ་ཨེ་ཤི་ཡའི་ནང་བསྟན་བྲིས་མའི་གདམ་གསེས་བརྙན་རྫས་ཉམས་མྱོང་ཞིག་ལ་འཚོལ་ཞིབ་གནང་། པཱ་ལིའི་སྲོལ་རྒྱུན་ནས་བྱུང་བའི་སྲ་མེད་རྫས་འདི་དག་སྟེང་གི་ཡི་གེའི་ལས་ཀ་ཕྲ་ཞིབ། གནའ་བོའི་ཉར་ཚགས་ཐབས་རྩལ། དང་ས་ཁུལ་སོ་སོའི་སྲོལ་རྒྱུན་སྣ་ཚོགས་མཇལ་རོགས།"
          }
       },
-      "exhibitions":"Online exhibitions",
+      "exhibitions":"དྲ་ཐོག་འགྲེམས་སྟོན།",
       "boT":"བོད་ཀྱི་སྲོལ་རྒྱུན།",
       "piT":"པཱ་ལི / ཤར་ལྷོ་ཨེ་ཤི་ཡཱའི་སྲོལ་རྒྱུན།",
       "saT":"ལེགས་སྦྱར་གྱི་སྲོལ་རྒྱུན།",
@@ -926,21 +926,21 @@
          "recent":"ཉེ་ཆར་གྱི་མཁོ་སྒྲུབ།"
       },
       "desc":{
-         "boT":"The largest corpus in the archive: canonical collections, collected works, and the writings of every school — from Bon to the Rime movement.",
-         "piT":"Palm-leaf manuscripts and printed texts of the Theravāda world — Thailand, Cambodia, Laos and Burma — in Pali and in the languages and scripts of the region.",
-         "saT":"Buddhist texts in Sanskrit, the language of much of the Indian canon, many of them palm-leaf and paper manuscripts preserved in Nepal.",
-         "zhT":"The Buddhist scriptures in Chinese, carved again and again over a thousand years: from the Kaibao canon, the first ever printed, to the Taishō of the 1920s — scrolls, folded books, stone rubbings and modern typeset sets."
+         "boT":"དཔེ་མཛོད་ནང་གི་ཡིག་ཚོགས་ཆེ་ཤོས། བཀའ་བསྟན་དང་གསུང་འབུམ། ཆོས་ལུགས་རེ་རེའི་གསུང་རབ་བཅས། བོན་ནས་རིས་མེད་བར།",
+         "piT":"ཐེ་ར་ཝཱ་དའི་ཡུལ་གྲུ་ — ཐའི་ལནཌ། ཀམ་པུ་ཙི་ཡ། ལའོ་སི། འབར་མ། — ཡི་ཏ་ལའི་ལོ་མའི་བྲིས་མ་དང་པར་མ། པཱ་ལི་དང་ས་གནས་ཀྱི་སྐད་ཡིག་ཁག་ཏུ་ཡོད་པ།",
+         "saT":"རྒྱ་གར་གྱི་བཀའ་བསྟན་ཕལ་ཆེ་བའི་སྐད་ཡིག་ལེགས་སྦྱར་གྱི་ནང་བསྟན་དཔེ་ཆ། དེའི་ནང་བལ་ཡུལ་དུ་ཉར་བའི་ཏ་ལའི་ལོ་མ་དང་ཤོག་བུའི་བྲིས་མ་མང་པོ་ཡོད།",
+         "zhT":"ལོ་སྟོང་ལྷག་གི་རིང་ཡང་ནས་ཡང་དུ་བརྐོས་པའི་རྒྱ་ཡིག་ནང་བསྟན་གསུང་རབ། ཐོག་མར་དཔར་བའི་ཁེ་པའོ་བཀའ་བསྟན་ནས་ ༡༩༢༠ ལོ་རབས་ཀྱི་ཐའེ་ཧྲའོ་བར། ཤོག་དྲིལ་དང་དཔེ་ཆ་ལྟེབ་མ། རྡོ་ལེབ་ཀྱི་པར་གཞུག དེང་རབས་ཀྱི་པར་གཞི་བཅས།"
       },
       "eyebrow":{
-         "recent":"The living archive",
+         "recent":"གསོན་པོའི་དཔེ་མཛོད།",
          "bo":{
-            "selected":"Nine doors"
+            "selected":"སྒོ་དགུ།"
          }
       },
       "blurb":{
-         "known":"A few celebrated texts, their scans open to all.",
+         "known":"ཀུན་ལ་ཁ་ཕྱེ་བའི་པར་ཡོད་པའི་གྲགས་ཅན་གྱི་གསུང་རབ་འགའ།",
          "bo":{
-            "selected":"Each door opens on a curated selection: the root texts, collected works, and commentaries that define the lineage."
+            "selected":"སྒོ་རེ་རེས་བདམས་ཟིན་པའི་དཔེ་ཆ་ཁ་ཕྱེ། བརྒྱུད་པ་དེའི་ངོ་བོ་སྟོན་པའི་རྩ་བ་དང་གསུང་འབུམ། འགྲེལ་པ་བཅས།"
          }
       },
       "searchTopic":"Search the texts",
@@ -963,16 +963,16 @@
       "persons":"མི་སྣ།",
       "places":"ས་གནས།",
       "selected":"ཆོས་བརྒྱུད་གཞི་བཟུང་བརྩམས་ཆོས་བདམས།",
-      "genres":"Poetry, History and Catalogues",
-      "known":"Well-known texts",
-      "collections":"Collections",
+      "genres":"སྙན་ངག ལོ་རྒྱུས། དཀར་ཆག",
+      "known":"གྲགས་ཅན་གྱི་གསུང་རབ།",
+      "collections":"དཔེ་ཚོགས།",
       "cardDesc":{
          "iaswr":"About 450 Buddhist texts from Nepal, from the library of Mana Bajra Bajracharya in Kathmandu, microfilmed in the early 1970s by the Institute for Advanced Studies of World Religions and scanned by the Internet Archive in 2025.",
-         "nepal":"14,000+ pages. Buddhist manuscripts from Newar family collections, photographed in Kathmandu.",
+         "nepal":"ཤོག་ངོས་ ༡༤,༠༠༠ ལྷག ནེ་ཝར་ཁྱིམ་ཚང་གི་ཉར་ཚགས་ནས་ཐོན་པའི་ནང་བསྟན་བྲིས་མ། ཡམ་བུ་རུ་པར་བླངས།",
          "fanfoyan":"Seven manuscripts from Tibet, among them some of the oldest known Sanskrit manuscripts of Madhyamaka texts, copied around 550–650: Nāgārjuna’s Mūlamadhyamakakārikā and Buddhapālita’s commentary on it.",
-         "cudl":"180+ manuscripts from the collections of Cambridge University Library.",
-         "utokyo":"58 texts. Buddhist palm-leaf manuscripts in Sanskrit from the University of Tokyo’s General Library, published with the SAT Daizōkyō Database Committee.",
-         "hodgson":"32 texts. Sanskrit Buddhist manuscripts that Brian Houghton Hodgson, a 19th-century British civil servant in India and Nepal, gave to the Royal Asiatic Society, digitized by the Internet Archive."
+         "cudl":"ཀེམ་བྷི་རི་ཇི་གཙུག་ལག་སློབ་གྲྭའི་དཔེ་མཛོད་ཁང་གི་ཉར་ཚགས་ནས་བྱུང་བའི་བྲིས་མ་ ༡༨༠ ལྷག",
+         "utokyo":"དཔེ་ཆ་ ༥༨ ཏོ་ཀྱོ་གཙུག་ལག་སློབ་གྲྭའི་དཔེ་མཛོད་ཁང་ཆེན་མོར་ཉར་བའི་ལེགས་སྦྱར་ནང་བསྟན་ཏ་ལའི་ལོ་མའི་བྲིས་མ། SAT Daizōkyō གཞི་གྲངས་ཚོགས་ཆུང་དང་མཉམ་དུ་སྤེལ།",
+         "hodgson":"དཔེ་ཆ་ ༣༢ དུས་རབས་ ༡༩ པར་རྒྱ་གར་དང་བལ་ཡུལ་དུ་ཞབས་ཞུ་ཞུས་པའི་དབྱིན་ཇིའི་གཞུང་ཞབས་བྷི་རཡན་ཧོཌ་སོན་གྱིས་དབྱིན་ཇིའི་ཨེ་ཤ་ཡའི་རྒྱལ་གཞུང་ཚོགས་པར་ཕུལ་བའི་ལེགས་སྦྱར་ནང་བསྟན་བྲིས་མ། Internet Archive ཡིས་བརྙན་རྫས་སུ་བསྒྱུར།"
       },
       "recent":"ཉེ་ཆར་གྱི་མཁོ་སྒྲུབ།",
       "byTopic":"བརྗོད་བྱ་གཞིར་བཟུང་།",
@@ -1049,7 +1049,7 @@
       "credentials": "དམིགས་བསལ་གྱི་ཐོབ་ཐང་ཡོད་ན་འདིར་བསྣུན།",
       "notyet": "བཤེར་པར་ད་དུང་མི་འདུག",
       "error": "བཤེར་པར་དུ་འཛུལ་སྤྱོད་བྱེད་སྐབས་ནོར་འཁྲུལ་བྱུང་ཡོད།",
-      "generic": "BDRC has restricted access to this work in accordance with our access policies. You can read those policies here: <policies href='https://bdrc.io/access-policies/?living=true' target='_blank'>https://bdrc.io/access-policies/<\/policies>",
+      "generic": "BDRC ཡིས་ཚོགས་པའི་ཆོག་མཆན་གྱི་སྲིད་བྱུས་གཞིར་བཟུང་གིས་བརྩམས་ཆོས་འདི་བཀག་རྒྱ་བྱས་ཡོད། ཚོགས་པའི་ཆོག་མཆན་གྱི་སྲིད་བྱུས་རྣམས་འདི་ནས་གཟིགས།<policies href='https://bdrc.io/access-policies/?living=true' target='_blank'>https://bdrc.io/access-policies/</policies>",
       "OCR": "ཡིག་རྐྱང་འདི་དག་ནི་ཡིག་འཛིན་ནམ་OCR (འོད་རིག་ཡིག་རྟགས་ངོས་འཛིན།)བརྒྱུད་ནས་བཟོས་པ་ཞིག་ཡིན་པ་ལས་གློག་ཀླད་དུ་ནང་འཇུག་བྱས་པ་མིན་ཞིང་། ཞུ་དག་ཀྱང་བཏང་མེད། བོད་ཡིག་གི་ OCR དེ་བརྒྱ་ཆ་བརྒྱ་ནོར་འཁྲུལ་མེད་པ་ཞིག་མིན་ནའང་། ནང་བསྟན་དཔེ་ཚོགས་ལྟེ་གནས་ཀྱི་གཞི་གྲངས་མཛོད་ཡར་རྒྱས་གཏོང་བར་ཕན་པའི་ཡིག་ཆ་བཟོ་ཐུབ་པའི་ཚད་དང་ལྡན་པ་ཡིན། ཡིག་རྐྱང་འདི་དག་གིས་ཁྱེད་ལ་ BDRC ཡིག་མཛོད་ནང་གི་དཔེ་ཆ་འཚོལ་བདེ་རུ་གཏོང་བ་དང་། བེད་སྤྱོད་སྔར་ལས་ལྷག་པ་ཡོང་བའི་རེ་བ་ཡོད།",
       "quality0": "དག་གསལ་དང་སྤུས་ཀ་མི་ལེགས་པའི་བཤེར་པར་འདི་དག་ཀློག་དཀའ་བ་དང་ཡང་ན་གོ་རིམ་འཛོལ་བ་སོགས་ཡོད་སྲིད་པ་ཡང་ང་ཚོས་ཤེས་ཡོད། དགོངས་སེལ་ཞུ། ང་ཚོར་བཤེར་པར་སྤུས་ལེགས་ཤིག་མ་སོན་བར་དུ་དེ་དག་སོར་འཇོག་བྱས་ན་ཞིབ་འཇུག་སོགས་ལ་མཁོ་བའི་མཐུན་རྐྱེན་དུ་འགྱུར་བ་མ་གཏོགས་གནོད་མི་འདུག་བསམ་ཡོད།",
       "fairUseIA1": "བརྩམས་ཆོས་འདི་ལ་ <bold>གཞན་གྱི་པར་དབང་འདུག</bold>དེའི་ཕྱིར་ BDRC ཡིས་སྒེར་བའི་ཞིབ་འཇུག་དང་སློབ་གཉེར་གྱི་མཐུན་རྐྱེན་དུ་ཤོག་ངོས་རེ་ཟུང་མ་གཏོགས་འབུལ་མི་ཆོག འོན་ཀྱང་ང་ཚོའི་མཉམ་འབྲེལ་ཚོགས་པ་ Internet Archive ཡི་སྤྱི་སྤྱོད་དྲྭ་ཐོག་དཔེ་མཛོད་ནས་བརྩམས་ཆོས་འདི་ཧྲིལ་པོ་ཀློག་ཐུབ།",
@@ -1063,7 +1063,7 @@
       "snippetH":"ཡིག་ཆའི་དུམ་བུ་རྣམས་སྐུང་།",
       "scans":{
          "5":"བཀག་རྒྱ་མེད་པ།",
-         "4":"Open Access (partner site)",
+         "4":"བཀག་རྒྱ་མེད་པ།",
          "3":"Internet Archive གཅིག་པུ།",
          "2":"ཤོག་གྲངས་༤༠ འདོན་པ།",
          "1":"ད་ལྟ་མེད།",
@@ -1142,33 +1142,33 @@
       "join": "ང་ཚོའི་སྐོར་ཀྱི་གནས་ཚུལ་གསར་ཤོས་ཤེས་འདོད་ན་ནང་འཛུལ་བྱོས།",
       "subscribe": "སྔོན་མངགས་བྱོས།",
       "support": "ངེད་ཚོགས་པའི་ལས་རིགས་ལ་རྒྱབ་སྐྱོར་གནང་རོགས།",
-      "description": "Digitizing and preserving the world's Buddhist textual heritage since 1999. A 501(c)(3) non-profit organization.",
-      "shareAria": "Share this page",
-      "emailAria": "Email BDRC",
+      "description": "༡༩༩༩ ལོ་ནས་བཟུང་འཛམ་གླིང་གི་ནང་བསྟན་ཡིག་ཆའི་རིག་གནས་བརྙན་རྫས་སུ་བསྒྱུར་ཞིང་སྲུང་སྐྱོབ་བྱེད་བཞིན་ཡོད། 501(c)(3) ཁེ་མེད་ལས་ཁུངས་ཤིག",
+      "shareAria": "ཤོག་ངོས་འདི་མཉམ་སྤྱོད།",
+      "emailAria": "BDRC ལ་གློག་འཕྲིན།",
       "facebookAria": "BDRC on Facebook",
       "linkedinAria": "BDRC on LinkedIn",
       "instagramAria": "BDRC on Instagram",
-      "copyright": "© 2026 Buddhist Digital Resource Center. All rights reserved.",
+      "copyright": "© 2026 Buddhist Digital Resource Center. བདག་དབང་ཡོངས་སྲུང་།",
       "columns": {
-         "resources": "Resources",
-         "organization": "Organization",
+         "resources": "ཐོན་ཁུངས།",
+         "organization": "ལས་ཁུངས།",
          "support": "Support",
-         "legal": "Legal"
+         "legal": "ཁྲིམས་ལུགས།"
       },
       "links": {
-         "readingRoom": "Reading Room",
-         "apiDocs": "API Documentation",
-         "librarian": "Ask a librarian",
-         "etexts": "E-Texts & OCR",
-         "ourStory": "Our Story",
-         "geneSmith": "The Gene Smith Legacy",
-         "whoWeAre": "Who we are",
-         "contact": "Contact Us",
-         "privacy": "Privacy Policy",
-         "terms": "Terms of Access",
-         "cookies": "Cookie Settings",
-         "ocr": "OCR & AI Tools",
-         "tools": "Tools",
+         "readingRoom": "ཀློག་ཁང་།",
+         "apiDocs": "API ཡིག་ཆ།",
+         "librarian": "དཔེ་མཛོད་པར་དྲི་བ་གཏོང་།",
+         "etexts": "གློག་ཡིག་དང་ OCR",
+         "ourStory": "ང་ཚོའི་གཏམ་རྒྱུད།",
+         "geneSmith": "Gene Smith གྱི་ཤུལ་བཞག",
+         "whoWeAre": "ང་ཚོ་སུ་ཡིན།",
+         "contact": "འབྲེལ་གཏུགས།",
+         "privacy": "གསང་དོན་སྲིད་ཇུས།",
+         "terms": "འཇུག་སྤྱོད་ཀྱི་ཆ་རྐྱེན།",
+         "cookies": "Cookie སྒྲིག་འགོད།",
+         "ocr": "OCR དང་ AI ཡི་མཉེན་ཆས་ལག་ཆ།",
+         "tools": "ལག་ཆ།",
          "programs": "Programs",
          "news": "News & blog",
          "partners": "Partners",
