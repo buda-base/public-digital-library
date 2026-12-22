@@ -73,6 +73,7 @@ I18n.on('languageChanged', (lng) => {document.documentElement.setAttribute('lang
 const i18nextConfig = {
    nsSeparator: '|', // so we can use ':' for prefixes in properties
    fallbackLng: 'en', // set to false to display missing keys (+debug:true)
+   returnEmptyString: false, // Transifex writes "" for untranslated strings: fall back to English instead of showing nothing
    //debug: true,   
    whitelist: [ 'bo', 'en', 'zh', 'km', 'fr' ],
    resources: {
