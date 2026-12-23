@@ -14037,12 +14037,10 @@ html:not([lang="bo"]):not([lang^="zh"]):not([lang="km"])
    transform: translateY(-4px);
 }
 
-/* image-rendering, because these files are 140px squares blown up to a 275px card: the
-   mockup's cards keep the archive's own low-resolution look — hard pixels rather than
-   the browser's smoothing, which turns a thangka detail into a blurred photograph.
-   (The mockup gets there by drawing the file at an eighth and scaling it back up by 8;
-   in Chrome that composites from the source and changes nothing, the sampling rule is
-   what does the work.) */
+/* No image-rendering: pixelated any more. It kept the 140px squares' hard pixels when
+   blown up to a 275px card (the mockup's low-resolution look); the schools, Poetry and
+   History now have 800x600 crops of high-resolution photos (Dec. 2026), which that rule
+   would alias when scaled down. The cards still on 140px files are just smoothed. */
 .App.tradition .tradi-card .tradi-cards a.has-img img:not(#a) {
    position: absolute;
    inset: 0;
@@ -14051,7 +14049,6 @@ html:not([lang="bo"]):not([lang^="zh"]):not([lang="km"])
    height: 100%;
    object-fit: cover;
    margin: 0;
-   image-rendering: pixelated;
 }
 
 /* no cover behind the id: the plate the label sits on is the card itself */
