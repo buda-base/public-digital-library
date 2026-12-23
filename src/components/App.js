@@ -1385,8 +1385,8 @@ export function top_right_menu(that,etextTitle,backUrl,etextres,isMirador,locati
                {/* <a id="by">
                   <span>by</span></a>
                { !onZhMirror && [
-                  <a href={livingTheme("https://bdrc.io/")} target="_blank" id="BDRC"><span>BDRC</span></a>,
-                  <a href={livingTheme("https://bdrc.io/")} target="_blank"><img alt="BDRC logo" src="/BDRC-Logo_.png"/></a>
+                  <a href={livingTheme("https://www.bdrc.io/organization/")} target="_blank" id="BDRC"><span>BDRC</span></a>,
+                  <a href={livingTheme("https://www.bdrc.io/organization/")} target="_blank"><img alt="BDRC logo" src="/BDRC-Logo_.png"/></a>
                ]}
                { onZhMirror && [
                   <Link to={"/static/about"} id="BDRC"><span className="visually-hidden">Go to BDRC About page</span><span>BDRC</span></Link>,
@@ -1397,8 +1397,8 @@ export function top_right_menu(that,etextTitle,backUrl,etextres,isMirador,locati
    ]
    if(onKhmerServer) {
       logo = <div id="logo" class="khmer">                              
-               <a href={livingTheme("https://bdrc.io/")} target="_blank" rel="noopener noreferrer"><span className="visually-hidden">Go to BDRC homepage</span><img alt="BDRC logo" src="/BDRC-Logo_.png"/></a>
-               <a href={livingTheme("https://bdrc.io/")} target="_blank" rel="noopener noreferrer" id="BDRC"><span className="visually-hidden">Go to BDRC homepage</span><span>BDRC</span></a>               
+               <a href={livingTheme("https://www.bdrc.io/organization/")} target="_blank" rel="noopener noreferrer"><span className="visually-hidden">Go to BDRC homepage</span><img alt="BDRC logo" src="/BDRC-Logo_.png"/></a>
+               <a href={livingTheme("https://www.bdrc.io/organization/")} target="_blank" rel="noopener noreferrer" id="BDRC"><span className="visually-hidden">Go to BDRC homepage</span><span>BDRC</span></a>               
             </div> 
    }
 
@@ -1700,7 +1700,7 @@ export function top_right_menu(that,etextTitle,backUrl,etextres,isMirador,locati
          setTimeout(focus, 50)
       }
 
-      const aboutLink = (id) => <a {...{id}}  href={livingTheme("https://bdrc.io")} target="_blank" rel="noopener noreferrer"><span className="visually-hidden">Go to BDRC About page</span>{I18n.t("topbar.about")}</a>
+      const aboutLink = (id) => <a {...{id}}  href={livingTheme("https://www.bdrc.io/about-us/")} target="_blank" rel="noopener noreferrer"><span className="visually-hidden">Go to BDRC About page</span>{I18n.t("topbar.about")}</a>
 
       const newSearchLink = (id) => <Link {...{id}} to={HOME_PATH} onClick={newSearchFunc}>
             <span className="visually-hidden">Go to search page</span>
