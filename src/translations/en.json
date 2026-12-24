@@ -491,6 +491,8 @@
       "area": "Area of Interest",
       "region": "Cultural Region (if in China)",
       "password": "Change Password",
+      "password_sent": "We have sent you an email with a link to change your password",
+      "password_error": "The password change email could not be sent, please try again later",
       "options": {
          "male": "Male",
          "female": "Female",
@@ -509,7 +511,15 @@
       "errors": {
          "server1": "Server error",
          "server2": "Please try again later",
-         "email": "Wrong email format"
+         "email": "Wrong email format",
+         "email_sent": "A verification email has been sent to your new address",
+         "email_confirm": "Please click \"Update\" again to confirm your new email",
+         "email_invalid_email": "Wrong email format",
+         "email_unchanged": "This is already your email",
+         "email_email_in_use": "This email is already used by another account",
+         "email_external_login": "The email of an account using an external login (Google, Apple...) cannot be changed here",
+         "email_too_many_requests": "Too many attempts, please try again later",
+         "email_verification_email_failed": "Your email was changed but the verification email could not be sent, please try again later"
       }
    },
    "popover": {

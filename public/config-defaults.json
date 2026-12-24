@@ -7,11 +7,6 @@
      "responseType": "token id_token",
      "scope": "openid user_metadata app_metada profile"
    },
-   "password-reset":{
-      "client_id":"bZRCKQvibdCq5gF7gV2biIH9rLcqfVcS",
-      "audience":"https://bdrc-io.auth0.com/api/v2/",
-      "grant_type":"client_credentials"
-   },
    "editserv":
    {
       "endpoints":["//editserv.bdrc.io","//editserv-dev.bdrc.io"],

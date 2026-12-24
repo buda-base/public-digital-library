@@ -34,6 +34,8 @@ const loggergen = new logdown('gen', { markdown: false });
 
 var tokenRenewalTimeout;
 
+const DB_CONNECTION = "Username-Password-Authentication"
+
 function scheduleRenewal() {
   var token = localStorage.getItem('expires_at')
   if(!token) return
@@ -51,9 +53,8 @@ function renewToken() {
   if(auth && auth.auth1) auth.auth1.checkSession({},
     function(err, result) {
       if (err) {
-        loggergen.log("renew token error",err);
+        loggergen.log("renew token error",err && err.error);
       } else {
-      loggergen.log("renew token ok!",result)
         setSession(result);
       }
     }
@@ -165,6 +166,19 @@ export default class Auth {
     else this.auth1.authorize({"warn": I18n.t("home.subsubmessage_auth" /*,{ lng: locale } // no need */ ), locale }); //, "prompt":"none"});
   }
 
+  // sends Auth0's standard reset email, only meaningful for database accounts (auth0|...)
+  requestPasswordReset(email) {
+    return new Promise((resolve, reject) => {
+      this.auth1.changePassword({ connection: DB_CONNECTION, email }, (err) => err ? reject(err) : resolve())
+    })
+  }
+
+  // editserv only accepts an email change with a recent auth_time, which Auth0 only puts in the ID token when max_age is requested
+  reauthenticate(redirect) {
+    localStorage.setItem('auth0_redirect', JSON.stringify(redirect ?? '/'));
+    this.auth1.authorize({ prompt: "login", maxAge: 300 });
+  }
+
   constructor() {
     this.login = this.login.bind(this);
     this.logout = this.logout.bind(this);
@@ -199,7 +213,6 @@ export default class Auth {
           postMessageDataType: 'my-custom-data-type', 
           redirectUri: window.location.origin+"/scripts/silent_callback.html" 
         }, (error, authResult) => {         
-        loggergen.log("renewAuth:",error,authResult,this.isAuthenticated())
         if(authResult) {
           this.setSession(authResult);
           this.getProfile(() => { 
@@ -242,8 +255,6 @@ export default class Auth {
     localStorage.setItem('expires_at', expiresAt);
     scheduleRenewal();
 
-    loggergen.log("session",authResult)
-
     /* popup is blocked...
     if(this.isAuthenticated() && window.opener) { 
       setTimeout(() => window.close(), 350);
@@ -276,7 +287,7 @@ export default class Auth {
          catch(e)
          {
             logError(e)
-            console.error("ERROR with cookie",e,localStorage.getItem('id_token'))
+            console.error("ERROR with cookie",e)
          }
 
          // #812
@@ -331,7 +342,6 @@ export default class Auth {
    handleAuthentication() {
      this.auth0.parseHash((err, authResult) => {
         if (authResult && authResult.accessToken && authResult.idToken) {
-           loggergen.log("authRes",authResult)
          this.setSession(authResult);
          window.history.replace('/');
         } else if (err) {

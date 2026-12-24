@@ -31,11 +31,7 @@ const mapStateToProps = (state,ownProps) => {
 
    let rightPanel = state.ui.rightPanel
 
-   let resetLink = state.data.resetLink
-
    let locale = state.i18next.lang
-   
-   if(profile && resetLink && !profile[tmp+"passwordResetLink"]) resetLink = false
    
    let profileName
    if(auth && auth.userProfile) {
@@ -54,7 +50,7 @@ const mapStateToProps = (state,ownProps) => {
    
    let feedbucket = state.ui.feedbucket
 
-   let props = { userID, profile, dictionary, rightPanel, resetLink, config, locale, profileName, langPreset, langIndex, 
+   let props = { userID, profile, dictionary, rightPanel, config, locale, profileName, langPreset, langIndex, 
       portraitPopupClosed, isNewUser, feedbucket,
 
       advancedSearch, advKeyword,

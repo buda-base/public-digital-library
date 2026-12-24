@@ -411,7 +411,7 @@ async function hasEtextPage(manifest, resID) {
             //loggergen.log("loading DATA",id);
             const id_token = localStorage.getItem('id_token');
             const expires_at = localStorage.getItem('expires_at');
-            loggergen.log("token:", id_token, expires_at, Date.now());
+            loggergen.log("token expires at:", expires_at, Date.now());
 
             let start = id;
             while(id > 0 && start - id < NB_PAGES && !etextPages[ut][id - 1] ) { id -- ; } 

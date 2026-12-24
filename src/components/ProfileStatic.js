@@ -58,7 +58,6 @@ type Props = {
     profile:{},
     config:{},
     rightPanel?:boolean,
-    passwordReset?:url,
     onToggleLanguagePanel:() => void,
     onUserProfile:() => void
 }
@@ -76,6 +75,8 @@ type State = {
    email?:{},
    errors:{[string]:string},
    updating?:boolean,
+   passwordReset?:string,
+   emailInfo?:string,
    collapse:{}
 }
 
@@ -177,6 +178,14 @@ export class Profile extends Component<Props,State> {
 
       if(s.profile.sub.match(/^auth0[|]/) && props.profile[foaf+"mbox"] && s.email === undefined)  s.email = { type:"literal", value: props.profile[foaf+"mbox"][0].value }
 
+      let pendingEmail = sessionStorage.getItem("pending-email")
+      if(pendingEmail && s.profile.sub.match(/^auth0[|]/)) {
+        sessionStorage.removeItem("pending-email")
+        s.email = { type:"literal", value: pendingEmail }
+        s.emailInfo = I18n.t("user.errors.email_confirm")
+        s.needsUpdate = true
+      }
+
 
     }
 
@@ -207,6 +216,18 @@ export class Profile extends Component<Props,State> {
     this.setState({...this.state, updating:true, needsUpdate: false })
   }
 
+  async requestPasswordReset() {
+    this.setState({ passwordReset: "sending" })
+    try {
+      await auth.requestPasswordReset(this.state.profile.email ?? this.props.profile?.[foaf+"mbox"]?.[0]?.value)
+      this.setState({ passwordReset: "sent" })
+    }
+    catch(e) {
+      console.error("password reset request failed", e && e.code)
+      this.setState({ passwordReset: "error" })
+    }
+  }
+
   async executePatch(e) {
 
 
@@ -221,14 +242,19 @@ export class Profile extends Component<Props,State> {
     }
 
     if(this.state.email && this.state.email.value && this.props.profile && this.props.profile[foaf+"mbox"] && this.props.profile[foaf+"mbox"][0].value !== this.state.email.value) { 
-      response = await api.updateEmail(this.state.profile.sub, this.state.email.value)
-      if(!response.statusCode || response.statusCode === 200) response = null
-      else if(response.message) {
-
-        loggergen.log("response",response)
-
-        if(!s) s = { ...this.state, updating:false }
-        s.errors.email = response.message.replace(/.*validation error.*/,I18n.t("user.errors.email"))
+      let res = await api.changeEmail(this.state.email.value)
+      if(res.status === 401) {
+        sessionStorage.setItem("pending-email", this.state.email.value)
+        auth.reauthenticate(this.props.location)
+        return
+      }
+      if(!s) s = { ...this.state, updating:false }
+      if(res.status === 200) {
+        s.emailInfo = I18n.t("user.errors.email_sent")
+      } else {
+        response = res
+        s.emailInfo = null
+        s.errors.email = I18n.t("user.errors.email_"+res.error, { defaultValue: I18n.t("user.errors.server1") })
       }
     }
     
@@ -281,7 +307,6 @@ export class Profile extends Component<Props,State> {
 
       state.newUserValues = {  [props.userID]:{  ...user } }
       if(state.newUserValues[props.userID].profile) delete state.newUserValues[props.userID].profile
-      if(state.newUserValues[props.userID][tmp+"passwordResetLink"]) delete state.newUserValues[props.userID][tmp+"passwordResetLink"]
       
       //state.patch = renderPatch(that, Object.keys(mods), id)
 
@@ -386,7 +411,6 @@ export class Profile extends Component<Props,State> {
 
         loggergen.log("val",val)
 
-        if(this.props.profile && this.state.profile && !this.props.resetLink) store.dispatch(data.getResetLink(this.props.userID, this.props.profile, this.state.profile))
 
         let hasError = !_.isEmpty(this.state.errors)
         let errKeys,byPass,servErr ;
@@ -463,7 +487,7 @@ export class Profile extends Component<Props,State> {
                 </div>
 
               { 
-                this.state.profile && this.state.profile.sub.match(/^auth0[|]/) && //this.props.profile[tmp+"passwordResetLink"] && 
+                this.state.profile && this.state.profile.sub.match(/^auth0[|]/) && 
                   <div data-props>
                     <h3><span><span class="propref"><span>{I18n.t("user.email")}{I18n.t("punc.colon")}</span></span></span></h3>
                       <div class="group">
@@ -473,11 +497,12 @@ export class Profile extends Component<Props,State> {
                           value={val.email}
                           onChange={(e,v1,v2) => handleChange(e,v1,v2,true)}
                           inputProps={{ name: 'email', id: 'email' }}
-                          {... this.state.errors.email?{error:true,helperText:this.state.errors.email}:{} }
+                          {... this.state.errors.email?{error:true,helperText:this.state.errors.email}:this.state.emailInfo?{helperText:this.state.emailInfo}:{} }
                         />
-                    { this.props.profile && <a class={"ulink " + (this.props.resetLink && this.props.profile[tmp+"passwordResetLink"]&&!this.state.updating?"on":this.props.profile[tmp+"passwordResetLink"])} {... this.props.profile[tmp+"passwordResetLink"]?{href:this.props.profile[tmp+"passwordResetLink"][0].value}:{} }>
+                    { this.props.profile && <a class={"ulink " + (!this.state.passwordReset && !this.state.updating?"on":"")} {... !this.state.passwordReset?{onClick:this.requestPasswordReset.bind(this)}:{} }>
                       {I18n.t("user.password")}
                     </a> }
+                    { ["sent","error"].includes(this.state.passwordReset) && <span class="password-reset-info">{I18n.t("user.password_"+this.state.passwordReset)}</span> }
                     </div>
                   </div>
               }

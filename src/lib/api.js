@@ -1499,66 +1499,25 @@ export default class API {
       return response
    }
   
-  async updateEmail(user_id, email) {
-
-      let props = store.getState()
-      let passwordData = props.data.config["password-reset"]
-
-      let authData = await (await this._fetch( 'https://bdrc-io.auth0.com/oauth/token',  {
-         method: 'POST',
-         body: JSON.stringify(passwordData),
-         headers:new Headers({ 'content-type': 'application/json'})
-      })).json()
-
-      //loggergen.log("aD", authData);
-
+  // the account is the one of the token: editserv never takes a user id from the request
+  async changeEmail(email) {
+      let config = store.getState().data.config.editserv
+      let url = "https:" + config.endpoints[config.index] + "/me/email"
       try {
-         let response = await (await this._fetch( 'https://bdrc-io.auth0.com/api/v2/users/'+encodeURI(user_id),  {
-            method: 'PATCH',
-            body: JSON.stringify({"email":email}),
-            headers:new Headers({ 'authorization': "Bearer " + authData.access_token, 'content-type': 'application/json'})
-         })).json()         
-
-         await this._fetch( 'https://bdrc-io.auth0.com/api/v2/jobs/verification-email',  {
+         let response = await this._fetch(url, {
             method: 'POST',
-            body: JSON.stringify({user_id, client_id: authData.client_id}),
-            headers:new Headers({ 'authorization': "Bearer " + authData.access_token, 'content-type': 'application/json'})
+            body: JSON.stringify({ email }),
+            headers:new Headers({ 'content-type': 'application/json', 'authorization': "Bearer " + localStorage.getItem('id_token') })
          })
-
-         return response
+         let json = {}
+         try { json = await response.json() } catch(e) { }
+         return { status: response.status, error: json.error }
       }
       catch(e) {
          logError(e)
-         console.error("auth0 email update failed",e)
-         return { statusCode:-1, error:"auth0 email update failed", message:e  }
+         console.error("email update failed",e)
+         return { status: -1, error: "network" }
       }
-
-      //loggergen.log("rL", resetLink);
-
-  }
-
-
-  async getPasswordResetLink(user_id, passwordData) {
-
-      let authData = await (await this._fetch( 'https://bdrc-io.auth0.com/oauth/token',  {
-         method: 'POST',
-         body: JSON.stringify(passwordData),
-         headers:new Headers({ 'content-type': 'application/json'})
-      })).json()
-
-      loggergen.log("aD", authData);
-
-      let resetLink = await (await this._fetch( passwordData.audience + "tickets/password-change",  {
-         method: 'POST',
-         body: JSON.stringify({ user_id, result_url: window.location.href }),
-         headers:new Headers({ 'authorization': "Bearer " + authData.access_token, 'content-type': 'application/json'})
-      })).json()
-
-      loggergen.log("rL", resetLink);
-
-      if(resetLink.statusCode === 400) throw new Error(resetLink.message)
-      else if(resetLink.ticket) return resetLink.ticket
-      else throw new Error("unknown error")
   }
 
 

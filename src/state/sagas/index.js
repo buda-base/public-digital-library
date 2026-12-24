@@ -773,32 +773,6 @@ function extractAssoRes(iri,res) {
    return { assocRes, _res, multi: multi?.map(m => ({ iri: m.iri, assoc:assocRes, res: _res }) )  } ;
 }
 
-async function getResetLink(id,user,profile)
-{
-   if(profile && profile.sub && !profile.sub.match(/^auth0[|]/)) return
-
-   let props = store.getState()
-
-   try {         
-      let passwordData = props.data.config["password-reset"]
-      let resetLink = await api.getPasswordResetLink(profile.sub, passwordData)
-      
-      user[tmp+"passwordResetLink"] =  [ { type:'uri', value: resetLink } ]
-      store.dispatch(dataActions.gotResource(id, { [id]: user }));
-   }
-   catch(e)
-   {
-      logError(e)
-      console.error("password link",e)
-   }
-
-}
-function* watchGetResetLink() {
-   yield takeLatest(
-      dataActions.TYPES.getResetLink,
-      (action) => getResetLink(action.payload,action.meta.user,action.meta.profile)
-   );
-}
 /*
 function turtle2jsonld( turtleString, rdfStore, uri ){
    return new Promise(resolve=>{
@@ -4122,7 +4096,6 @@ export default function* rootSaga() {
       watchGetLatestSyncsAsResults(),
       watchGetLatestSyncs(),
       watchOutlineSearch(),
-      watchGetResetLink(),
       watchUpdateSortBy(),
       watchGetInstances(),
       watchGetReproductions(),
